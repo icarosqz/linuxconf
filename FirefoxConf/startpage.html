@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nova Aba — Firefox Start Page</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fonte Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        deep: {
+                            950: '#130428',
+                            900: '#1a0633',
+                            850: '#1f093d',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Fundo degradê roxo profundo com brilho ambiente sutil */
+        body {
+            background: radial-gradient(circle at 15% 15%, rgba(139, 92, 246, 0.16) 0%, transparent 45%),
+                        radial-gradient(circle at 85% 85%, rgba(168, 85, 247, 0.14) 0%, transparent 45%),
+                        linear-gradient(135deg, #130428 0%, #1a0633 50%, #1f093d 100%);
+            background-attachment: fixed;
+            color: #f3e8ff;
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Cartões translúcidos Glassmorphism */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.045);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(192, 132, 252, 0.16);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+        }
+
+        .glass-input {
+            background: rgba(19, 4, 40, 0.55);
+            border: 1px solid rgba(192, 132, 252, 0.22);
+            transition: all 0.2s ease;
+        }
+
+        .glass-input:focus-within, .glass-input:focus {
+            background: rgba(31, 9, 61, 0.8);
+            border-color: rgba(192, 132, 252, 0.65);
+            box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.18);
+            outline: none;
+        }
+
+        /* Barras de rolagem personalizadas */
+        ::-webkit-scrollbar {
+            width: 5px;
+            height: 5px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(192, 132, 252, 0.25);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(192, 132, 252, 0.45);
+        }
+
+        /* Animação do anel Pomodoro */
+        .progress-ring__circle {
+            transition: stroke-dashoffset 0.35s linear;
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+        }
+
+        /* Estilização do slider de volume */
+        input[type="range"].purple-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            background: rgba(192, 132, 252, 0.2);
+            height: 4px;
+            border-radius: 9999px;
+            outline: none;
+        }
+        input[type="range"].purple-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #c084fc;
+            cursor: pointer;
+            transition: transform 0.15s ease;
+        }
+        input[type="range"].purple-slider::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+            background: #e9d5ff;
+        }
+
+        /* Animação dos pontinhos de carregamento do chat */
+        @keyframes pulseDot {
+            0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+            40% { transform: scale(1); opacity: 1; }
+        }
+        .dot-1 { animation: pulseDot 1.2s infinite ease-in-out 0s; }
+        .dot-2 { animation: pulseDot 1.2s infinite ease-in-out 0.2s; }
+        .dot-3 { animation: pulseDot 1.2s infinite ease-in-out 0.4s; }
+    </style>
+</head>
+<body class="min-h-screen lg:h-screen lg:overflow-hidden antialiased selection:bg-purple-500/40 selection:text-white">
+
+    <!-- Container Principal em 3 Colunas (38% | 18% | 44% no desktop) -->
+    <main class="w-full min-h-screen lg:h-full p-3 sm:p-4 grid grid-cols-1 lg:grid-cols-[38fr_18fr_44fr] gap-4">
+
+        <!-- =========================================================
+             COLUNA 1: ESQUERDA (~38%) — ATALHOS + BARRAS DE PESQUISA
+             ========================================================= -->
+        <section class="flex flex-col gap-4 min-h-0">
+            
+            <!-- Grade de 16 Atalhos Rápidos (2x8 no desktop) -->
+            <div class="glass-card rounded-2xl p-4 flex flex-col gap-3 shrink-0">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-purple-400 shadow-[0_0_8px_#c084fc]"></span>
+                        <h2 class="text-xs font-semibold uppercase tracking-wider text-purple-200/80">Acesso Rápido</h2>
+                    </div>
+                    <button id="openShortcutsModalBtn" title="Editar atalhos" class="p-1.5 rounded-lg text-purple-300/70 hover:text-white hover:bg-white/10 transition-colors">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Grid 4 cols mobile, 8 cols sm/desktop -->
+                <div id="shortcutsGrid" class="grid grid-cols-4 sm:grid-cols-8 gap-2">
+                    <!-- Preenchido dinamicamente via JS -->
+                </div>
+            </div>
+
+            <!-- 6 Barras de Pesquisa Empilhadas -->
+            <div class="glass-card rounded-2xl p-4 flex-1 flex flex-col justify-center gap-3 min-h-0">
+                <div class="flex items-center justify-between mb-0.5">
+                    <div class="flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-fuchsia-400 shadow-[0_0_8px_#e879f9]"></span>
+                        <h2 class="text-xs font-semibold uppercase tracking-wider text-purple-200/80">Buscas Rápidas</h2>
+                    </div>
+                    <span class="text-[11px] text-purple-300/50">Enter abre em nova aba</span>
+                </div>
+
+                <div class="flex flex-col gap-2.5">
+                    <!-- 1. DuckDuckGo -->
+                    <form class="search-form glass-input rounded-full px-3.5 py-2 flex items-center gap-3" data-engine="DuckDuckGo" data-url="https://duckduckgo.com/?q=">
+                        <div class="w-5 h-5 shrink-0 flex items-center justify-center text-orange-400" title="DuckDuckGo">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/></svg>
+                        </div>
+                        <input type="text" placeholder="Pesquisar no DuckDuckGo..." class="w-full bg-transparent text-sm text-purple-50 placeholder-purple-300/45 focus:outline-none">
+                        <button type="submit" class="text-purple-300/50 hover:text-purple-200 transition-colors" aria-label="Pesquisar">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                        </button>
+                    </form>
+
+                    <!-- 2. Twitter / X -->
+                    <form class="search-form glass-input rounded-full px-3.5 py-2 flex items-center gap-3" data-engine="Twitter / X" data-url="https://x.com/search?q=">
+                        <div class="w-5 h-5 shrink-0 flex items-center justify-center text-sky-300" title="Twitter / X">
+                            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                        </div>
+                        <input type="text" placeholder="Pesquisar no Twitter / X..." class="w-full bg-transparent text-sm text-purple-50 placeholder-purple-300/45 focus:outline-none">
+                        <button type="submit" class="text-purple-300/50 hover:text-purple-200 transition-colors" aria-label="Pesquisar">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                        </button>
+                    </form>
+
+                    <!-- 3. Facebook Marketplace -->
+                    <form class="search-form glass-input rounded-full px-3.5 py-2 flex items-center gap-3" data-engine="Marketplace" data-url="https://www.facebook.com/marketplace/search/?query=">
+                        <div class="w-5 h-5 shrink-0 flex items-center justify-center text-blue-400" title="Facebook Marketplace">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                        </div>
+                        <input type="text" placeholder="Pesquisar no Facebook Marketplace..." class="w-full bg-transparent text-sm text-purple-50 placeholder-purple-300/45 focus:outline-none">
+                        <button type="submit" class="text-purple-300/50 hover:text-purple-200 transition-colors" aria-label="Pesquisar">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                        </button>
+                    </form>
+
+                    <!-- 4. Histórico Local (com dropdown em tempo real + dica do atalho ^ do Firefox) -->
+                    <div class="relative" id="historySearchContainer">
+                        <div class="glass-input rounded-full px-3.5 py-2 flex items-center gap-3">
+                            <div class="w-5 h-5 shrink-0 flex items-center justify-center text-amber-300" title="Histórico de buscas desta página">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            </div>
+                            <input id="historySearchInput" type="text" autocomplete="off" placeholder="Pesquisar no Histórico local..." class="w-full bg-transparent text-sm text-purple-50 placeholder-purple-300/45 focus:outline-none">
+                            <span title="No Firefox, digite '^ ' na barra de endereços para buscar no histórico nativo" class="text-[10px] px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-200/80 border border-purple-400/20 shrink-0 cursor-help">Dica: ^</span>
+                        </div>
+
+                        <!-- Dropdown de resultados do Histórico -->
+                        <div id="historyDropdown" class="hidden absolute left-0 right-0 mt-1.5 z-30 rounded-xl bg-[#1a0736]/95 backdrop-blur-xl border border-purple-400/30 shadow-2xl max-h-52 overflow-y-auto p-1.5">
+                            <!-- Preenchido via JS -->
+                        </div>
+                    </div>
+
+                    <!-- 5. Google Lens -->
+                    <form id="lensForm" class="glass-input rounded-full px-3.5 py-2 flex items-center gap-3">
+                        <div class="w-5 h-5 shrink-0 flex items-center justify-center text-emerald-400" title="Google Lens">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                        </div>
+                        <input id="lensInput" type="text" placeholder="Google Lens (cole URL da imagem ou dê Enter)..." class="w-full bg-transparent text-sm text-purple-50 placeholder-purple-300/45 focus:outline-none">
+                        <button type="submit" class="text-purple-300/50 hover:text-emerald-300 transition-colors" title="Abrir Google Lens">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                        </button>
+                    </form>
+
+                    <!-- 6. Google Web udm=14 -->
+                    <form class="search-form glass-input rounded-full px-3.5 py-2 flex items-center gap-3" data-engine="Google Web" data-url="https://www.google.com/search?udm=14&q=">
+                        <div class="w-5 h-5 shrink-0 flex items-center justify-center text-purple-300" title="Google Web (udm=14 sem IA)">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"></path></svg>
+                        </div>
+                        <input type="text" placeholder="Pesquisar no Google Web (udm=14)..." class="w-full bg-transparent text-sm text-purple-50 placeholder-purple-300/45 focus:outline-none">
+                        <button type="submit" class="text-purple-300/50 hover:text-purple-200 transition-colors" aria-label="Pesquisar">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             COLUNA 2: CENTRAL (~18%) — RELÓGIO + NOTAS + SONS DE FOCO
+             ========================================================= -->
+        <section class="glass-card rounded-2xl p-4 flex flex-col justify-between gap-4 min-h-0">
+            
+            <!-- Topo: Relógio Digital, Data e Saudação -->
+            <div class="text-center pb-3 border-b border-purple-400/15 shrink-0">
+                <p id="greetingText" class="text-xs font-medium uppercase tracking-widest text-purple-300/80 mb-1">Boa tarde</p>
+                <div id="clockDisplay" class="text-3xl xl:text-4xl font-bold tracking-tight text-white tabular-nums drop-shadow-[0_0_12px_rgba(192,132,252,0.35)]">
+                    00:00:00
+                </div>
+                <p id="dateDisplay" class="text-xs text-purple-200/70 mt-1 capitalize">sexta-feira, 4 de dezembro</p>
+            </div>
+
+            <!-- Meio: Bloco de Notas Rápidas (Scratchpad) -->
+            <div class="flex-1 flex flex-col min-h-[160px]">
+                <div class="flex items-center justify-between mb-1.5">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-purple-200/80 flex items-center gap-1.5">
+                        <svg class="w-3.5 h-3.5 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+                        Notas Rápidas
+                    </span>
+                    <span id="notesSavedIndicator" class="text-[10px] text-emerald-400/90 opacity-0 transition-opacity duration-300">Salvo</span>
+                </div>
+                <textarea id="scratchpad" placeholder="Anote ideias, links ou lembretes rápidos aqui..." class="flex-1 w-full glass-input rounded-xl p-2.5 text-xs sm:text-sm text-purple-50 placeholder-purple-300/35 resize-none leading-relaxed"></textarea>
+            </div>
+
+            <!-- Base: Mini Player de Sons de Foco (Web Audio API) -->
+            <div class="pt-3 border-t border-purple-400/15 shrink-0 flex flex-col gap-2.5">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-purple-200/80 flex items-center gap-1.5">
+                        <svg class="w-3.5 h-3.5 text-fuchsia-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"></path></svg>
+                        Sons de Foco
+                    </span>
+                    <span id="activeSoundLabel" class="text-[10px] text-purple-300/60">Pausado</span>
+                </div>
+
+                <div class="grid grid-cols-1 gap-1.5">
+                    <button data-sound="brown" class="sound-btn flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-purple-500/20 border border-purple-400/15 text-xs text-purple-100 transition-all">
+                        <span class="flex items-center gap-2"><span>🌊</span> Ruído Marrom</span>
+                        <span class="sound-icon text-purple-300">▶</span>
+                    </button>
+                    <button data-sound="rain" class="sound-btn flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-purple-500/20 border border-purple-400/15 text-xs text-purple-100 transition-all">
+                        <span class="flex items-center gap-2"><span>🌧️</span> Chuva Suave</span>
+                        <span class="sound-icon text-purple-300">▶</span>
+                    </button>
+                    <button data-sound="white" class="sound-btn flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-purple-500/20 border border-purple-400/15 text-xs text-purple-100 transition-all">
+                        <span class="flex items-center gap-2"><span>💨</span> Ruído Branco</span>
+                        <span class="sound-icon text-purple-300">▶</span>
+                    </button>
+                </div>
+
+                <!-- Controle de Volume -->
+                <div class="flex items-center gap-2 mt-0.5">
+                    <svg class="w-3.5 h-3.5 text-purple-300/70 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072M18.364 5.636a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"></path></svg>
+                    <input id="soundVolume" type="range" min="0" max="1" step="0.02" value="0.35" class="purple-slider w-full">
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             COLUNA 3: DIREITA (~44%) — TODO LIST + GEMINI + POMODORO
+             ========================================================= -->
+        <section class="flex flex-col gap-4 min-h-0">
+            
+            <!-- Parte Superior (~38% da altura): TODO List -->
+            <div class="glass-card rounded-2xl p-4 flex flex-col gap-3 lg:h-[38%] min-h-[220px]">
+                <div class="flex items-center justify-between shrink-0">
+                    <div class="flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]"></span>
+                        <h2 class="text-xs font-semibold uppercase tracking-wider text-purple-200/80">Lista de Tarefas</h2>
+                    </div>
+                    <div id="todoStats" class="text-[11px] text-purple-300/75 bg-white/5 px-2.5 py-0.5 rounded-full border border-purple-400/15">
+                        0 pendentes • 0 concluídas
+                    </div>
+                </div>
+
+                <!-- Formulário Nova Tarefa -->
+                <form id="todoForm" class="flex gap-2 shrink-0">
+                    <input id="todoInput" type="text" placeholder="Adicionar nova tarefa..." class="flex-1 glass-input rounded-xl px-3.5 py-2 text-sm text-purple-50 placeholder-purple-300/45">
+                    <button type="submit" class="px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-sm font-medium transition-colors shadow-lg shadow-purple-900/40 shrink-0">
+                        Adicionar
+                    </button>
+                </form>
+
+                <!-- Lista Rolável de Tarefas -->
+                <ul id="todoList" class="flex-1 overflow-y-auto space-y-1.5 pr-1">
+                    <!-- Preenchido via JS -->
+                </ul>
+            </div>
+
+            <!-- Parte Inferior (~62% da altura): Chat Gemini + Pomodoro -->
+            <div class="flex-1 grid grid-cols-1 md:grid-cols-2 gap-4 min-h-0">
+                
+                <!-- Painel Esquerdo: Chat Rápido com o Gemini -->
+                <div class="glass-card rounded-2xl p-4 flex flex-col min-h-[320px] lg:min-h-0">
+                    <div class="flex items-center justify-between pb-2.5 mb-2 border-b border-purple-400/15 shrink-0">
+                        <div class="flex items-center gap-2">
+                            <span class="text-base">✨</span>
+                            <h2 class="text-xs font-semibold uppercase tracking-wider text-purple-200/90">Chat Gemini</h2>
+                        </div>
+                        <button id="clearChatBtn" title="Limpar conversa" class="text-[11px] px-2 py-1 rounded-lg text-purple-300/70 hover:text-white hover:bg-white/10 transition-colors">
+                            Limpar
+                        </button>
+                    </div>
+
+                    <!-- Mensagens -->
+                    <div id="chatMessages" class="flex-1 overflow-y-auto space-y-2.5 pr-1 text-sm">
+                        <div class="bg-purple-500/15 border border-purple-400/20 rounded-xl rounded-tl-sm p-2.5 text-purple-100/90 text-xs leading-relaxed">
+                            Olá! Sou o Gemini. Pergunte qualquer coisa rápida sem sair da sua página inicial.
+                        </div>
+                    </div>
+
+                    <!-- Indicador de Carregamento -->
+                    <div id="chatLoading" class="hidden py-2 flex items-center gap-1.5 text-xs text-purple-300/80">
+                        <span>Gemini pensando</span>
+                        <span class="w-1.5 h-1.5 rounded-full bg-purple-400 dot-1"></span>
+                        <span class="w-1.5 h-1.5 rounded-full bg-purple-400 dot-2"></span>
+                        <span class="w-1.5 h-1.5 rounded-full bg-purple-400 dot-3"></span>
+                    </div>
+
+                    <!-- Input do Chat -->
+                    <form id="chatForm" class="mt-2.5 flex gap-2 shrink-0">
+                        <input id="chatInput" type="text" placeholder="Pergunte ao Gemini..." autocomplete="off" class="flex-1 glass-input rounded-xl px-3 py-2 text-xs sm:text-sm text-purple-50 placeholder-purple-300/45">
+                        <button type="submit" id="chatSendBtn" class="p-2 rounded-xl bg-gradient-to-tr from-purple-600 to-fuchsia-600 hover:from-purple-500 hover:to-fuchsia-500 text-white transition-all shadow-lg shadow-purple-900/40 shrink-0" aria-label="Enviar">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path></svg>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Painel Direito: Timer Pomodoro -->
+                <div class="glass-card rounded-2xl p-4 flex flex-col justify-between items-center min-h-[320px] lg:min-h-0">
+                    <!-- Cabeçalho + Seletor de Modos -->
+                    <div class="w-full flex flex-col gap-2 shrink-0">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <span class="w-2 h-2 rounded-full bg-rose-400 shadow-[0_0_8px_#fb7185]"></span>
+                                <h2 class="text-xs font-semibold uppercase tracking-wider text-purple-200/80">Pomodoro</h2>
+                            </div>
+                            <span id="pomodoroCountBadge" class="text-[11px] text-purple-200/80 bg-white/5 px-2 py-0.5 rounded-full border border-purple-400/15" title="Pomodoros concluídos hoje">
+                                🍅 0 hoje
+                            </span>
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-1 bg-black/25 p-1 rounded-xl border border-purple-400/15">
+                            <button data-mode="focus" class="pomo-mode-btn py-1 rounded-lg text-[11px] font-medium bg-purple-600 text-white transition-all">Foco 25m</button>
+                            <button data-mode="short" class="pomo-mode-btn py-1 rounded-lg text-[11px] font-medium text-purple-200/70 hover:text-white transition-all">Pausa 5m</button>
+                            <button data-mode="long" class="pomo-mode-btn py-1 rounded-lg text-[11px] font-medium text-purple-200/70 hover:text-white transition-all">Longa 15m</button>
+                        </div>
+                    </div>
+
+                    <!-- Anel de Progresso SVG -->
+                    <div class="relative flex items-center justify-center my-2">
+                        <svg class="w-40 h-40 sm:w-44 sm:h-44" viewBox="0 0 160 160">
+                            <circle class="text-purple-950/80" stroke-width="8" stroke="currentColor" fill="transparent" r="68" cx="80" cy="80" />
+                            <circle id="pomodoroRing" class="progress-ring__circle text-fuchsia-400 drop-shadow-[0_0_8px_rgba(232,121,249,0.5)]" stroke-width="8" stroke-linecap="round" stroke="currentColor" fill="transparent" r="68" cx="80" cy="80" />
+                        </svg>
+                        <div class="absolute inset-0 flex flex-col items-center justify-center">
+                            <span id="pomodoroTime" class="text-3xl sm:text-4xl font-bold tracking-tight text-white tabular-nums">25:00</span>
+                            <span id="pomodoroStatus" class="text-[11px] uppercase tracking-widest text-purple-300/70 mt-1">Pronto</span>
+                        </div>
+                    </div>
+
+                    <!-- Controles Iniciar/Pausar e Resetar -->
+                    <div class="w-full flex items-center justify-center gap-2.5 shrink-0">
+                        <button id="pomoToggleBtn" class="flex-1 py-2 px-4 rounded-xl bg-gradient-to-r from-purple-600 to-fuchsia-600 hover:from-purple-500 hover:to-fuchsia-500 text-white text-sm font-semibold transition-all shadow-lg shadow-purple-900/40">
+                            Iniciar
+                        </button>
+                        <button id="pomoResetBtn" title="Resetar timer" class="p-2.5 rounded-xl bg-white/5 hover:bg-white/15 border border-purple-400/20 text-purple-200 transition-colors">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- =========================================================
+         MODAL DE EDIÇÃO DE ATALHOS
+         ========================================================= -->
+    <div id="shortcutsModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="glass-card bg-[#190633]/95 rounded-2xl w-full max-w-2xl max-h-[85vh] flex flex-col border border-purple-400/30 shadow-2xl">
+            <div class="flex items-center justify-between p-4 border-b border-purple-400/15">
+                <h3 class="text-base font-semibold text-white">Editar Atalhos Rápidos</h3>
+                <button id="closeShortcutsModalBtn" class="p-1.5 rounded-lg text-purple-300 hover:text-white hover:bg-white/10">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            <div id="shortcutsEditorList" class="p-4 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <!-- Inputs gerados via JS -->
+            </div>
+            <div class="p-4 border-t border-purple-400/15 flex items-center justify-between gap-2">
+                <button id="resetShortcutsBtn" class="px-3 py-2 rounded-xl text-xs font-medium text-rose-300 hover:bg-rose-500/15 border border-rose-400/20 transition-colors">
+                    Restaurar Padrão
+                </button>
+                <div class="flex gap-2">
+                    <button id="cancelShortcutsBtn" class="px-4 py-2 rounded-xl text-xs font-medium text-purple-200 hover:bg-white/10 transition-colors">Cancelar</button>
+                    <button id="saveShortcutsBtn" class="px-4 py-2 rounded-xl text-xs font-semibold bg-purple-600 hover:bg-purple-500 text-white transition-colors shadow-lg">Salvar Alterações</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         JAVASCRIPT PRINCIPAL
+         ========================================================= -->
+    <script>
+        /* =========================================================
+           1. ATALHOS RÁPIDOS (16 ITENS + EDIÇÃO + LOCALSTORAGE)
+           ========================================================= */
+        const DEFAULT_SHORTCUTS = [
+            // Linha 1
+            { name: 'Teams', url: 'https://teams.microsoft.com', color: '#5b5fc7' },
+            { name: 'Jira', url: 'https://www.atlassian.com/software/jira', color: '#2684ff' },
+            { name: 'AWS', url: 'https://console.aws.amazon.com', color: '#ff9900' },
+            { name: 'Figma', url: 'https://www.figma.com', color: '#a259ff' },
+            { name: 'Sigaa', url: 'https://sigaa.ufcg.edu.br', color: '#3b82f6' },
+            { name: 'Classroom', url: 'https://classroom.google.com', color: '#10b981' },
+            { name: 'GM1', url: 'https://mail.google.com/mail/u/0/', color: '#ea4335' },
+            { name: 'GM2', url: 'https://mail.google.com/mail/u/1/', color: '#fbbc05' },
+            // Linha 2
+            { name: 'PMail', url: 'https://mail.proton.me', color: '#6d4aff' },
+            { name: 'GitHub', url: 'https://github.com', color: '#94a3b8' },
+            { name: 'Gemini', url: 'https://gemini.google.com', color: '#8b5cf6' },
+            { name: 'PDrive', url: 'https://drive.proton.me', color: '#9333ea' },
+            { name: 'DeepSeek', url: 'https://chat.deepseek.com', color: '#38bdf8' },
+            { name: 'WhatsApp', url: 'https://web.whatsapp.com', color: '#25d366' },
+            { name: 'YouTube', url: 'https://www.youtube.com', color: '#ef4444' },
+            { name: 'SharePoint | OneDrive', url: 'https://www.office.com/launch/onedrive', color: '#0ea5e9' }
+        ];
+
+        const SHORTCUTS_KEY = 'ff_start_shortcuts_v1';
+
+        function loadShortcuts() {
+            try {
+                const saved = localStorage.getItem(SHORTCUTS_KEY);
+                return saved ? JSON.parse(saved) : JSON.parse(JSON.stringify(DEFAULT_SHORTCUTS));
+            } catch {
+                return JSON.parse(JSON.stringify(DEFAULT_SHORTCUTS));
+            }
+        }
+
+        let shortcuts = loadShortcuts();
+
+        function getDomain(url) {
+            try {
+                return new URL(url).hostname;
+            } catch {
+                return '';
+            }
+        }
+
+        function getInitials(name) {
+            return name.trim().slice(0, 2).toUpperCase();
+        }
+
+        function renderShortcuts() {
+            const grid = document.getElementById('shortcutsGrid');
+            grid.innerHTML = '';
+
+            shortcuts.forEach((item) => {
+                const domain = getDomain(item.url);
+                const faviconUrl = domain ? `https://www.google.com/s2/favicons?domain=${encodeURIComponent(domain)}&sz=64` : '';
+                const a = document.createElement('a');
+                a.href = item.url;
+                a.target = '_blank';
+                a.rel = 'noopener noreferrer';
+                a.title = `${item.name} (${item.url})`;
+                a.className = 'group flex flex-col items-center gap-1.5 p-1.5 rounded-xl hover:bg-white/10 transition-all duration-200';
+
+                a.innerHTML = `
+                    <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-black/35 border border-purple-400/20 group-hover:border-purple-400/60 group-hover:scale-105 group-hover:shadow-[0_0_15px_rgba(168,85,247,0.3)] flex items-center justify-center overflow-hidden transition-all relative">
+                        <img src="${faviconUrl}" alt="${item.name}" class="w-6 h-6 object-contain"
+                             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div style="display:none; background-color:${item.color || '#7c3aed'};" class="w-full h-full items-center justify-center text-xs font-bold text-white">
+                            ${getInitials(item.name)}
+                        </div>
+                    </div>
+                    <span class="text-[10px] sm:text-[11px] text-purple-100/80 group-hover:text-white text-center leading-tight line-clamp-1 w-full">
+                        ${item.name}
+                    </span>
+                `;
+                grid.appendChild(a);
+            });
+        }
+
+        // Modal de Edição de Atalhos
+        const shortcutsModal = document.getElementById('shortcutsModal');
+        const shortcutsEditorList = document.getElementById('shortcutsEditorList');
+
+        function openShortcutsModal() {
+            shortcutsEditorList.innerHTML = '';
+            shortcuts.forEach((item, idx) => {
+                const div = document.createElement('div');
+                div.className = 'bg-white/5 border border-purple-400/15 rounded-xl p-2.5 flex flex-col gap-1.5';
+                div.innerHTML = `
+                    <div class="flex items-center gap-2">
+                        <span class="text-[10px] font-bold text-purple-300/60 w-4">#${idx + 1}</span>
+                        <input type="text" data-idx="${idx}" data-field="name" value="${item.name.replace(/"/g, '&quot;')}" placeholder="Nome" class="flex-1 glass-input rounded-lg px-2.5 py-1 text-xs text-white">
+                    </div>
+                    <input type="url" data-idx="${idx}" data-field="url" value="${item.url.replace(/"/g, '&quot;')}" placeholder="https://..." class="w-full glass-input rounded-lg px-2.5 py-1 text-xs text-purple-200">
+                `;
+                shortcutsEditorList.appendChild(div);
+            });
+            shortcutsModal.classList.remove('hidden');
+        }
+
+        document.getElementById('openShortcutsModalBtn').addEventListener('click', openShortcutsModal);
+        document.getElementById('closeShortcutsModalBtn').addEventListener('click', () => shortcutsModal.classList.add('hidden'));
+        document.getElementById('cancelShortcutsBtn').addEventListener('click', () => shortcutsModal.classList.add('hidden'));
+
+        document.getElementById('saveShortcutsBtn').addEventListener('click', () => {
+            const inputs = shortcutsEditorList.querySelectorAll('input');
+            inputs.forEach(inp => {
+                const idx = parseInt(inp.dataset.idx, 10);
+                const field = inp.dataset.field;
+                shortcuts[idx][field] = inp.value.trim() || DEFAULT_SHORTCUTS[idx][field];
+            });
+            localStorage.setItem(SHORTCUTS_KEY, JSON.stringify(shortcuts));
+            renderShortcuts();
+            shortcutsModal.classList.add('hidden');
+        });
+
+        document.getElementById('resetShortcutsBtn').addEventListener('click', () => {
+            shortcuts = JSON.parse(JSON.stringify(DEFAULT_SHORTCUTS));
+            localStorage.setItem(SHORTCUTS_KEY, JSON.stringify(shortcuts));
+            renderShortcuts();
+            openShortcutsModal();
+        });
+
+        /* =========================================================
+           2. BARRAS DE PESQUISA + HISTÓRICO LOCAL
+           ========================================================= */
+        const HISTORY_KEY = 'ff_start_search_history_v1';
+
+        function loadSearchHistory() {
+            try {
+                return JSON.parse(localStorage.getItem(HISTORY_KEY)) || [];
+            } catch {
+                return [];
+            }
+        }
+
+        let searchHistory = loadSearchHistory();
+
+        function addSearchHistory(engine, query, fullUrl) {
+            if (!query) return;
+            searchHistory = searchHistory.filter(h => !(h.engine === engine && h.query.toLowerCase() === query.toLowerCase()));
+            searchHistory.unshift({
+                engine,
+                query,
+                url: fullUrl,
+                date: new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })
+            });
+            if (searchHistory.length > 50) searchHistory.pop();
+            localStorage.setItem(HISTORY_KEY, JSON.stringify(searchHistory));
+        }
+
+        // Formulários de busca padrão (DuckDuckGo, X, Marketplace, Google Web udm=14)
+        document.querySelectorAll('.search-form').forEach(form => {
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const input = form.querySelector('input');
+                const query = input.value.trim();
+                if (!query) return;
+                const engine = form.dataset.engine;
+                const baseUrl = form.dataset.url;
+                const fullUrl = baseUrl + encodeURIComponent(query);
+                addSearchHistory(engine, query, fullUrl);
+                window.open(fullUrl, '_blank', 'noopener,noreferrer');
+                input.value = '';
+            });
+        });
+
+        // Google Lens
+        document.getElementById('lensForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const input = document.getElementById('lensInput');
+            const val = input.value.trim();
+            if (val && /^https?:\/\//i.test(val)) {
+                const fullUrl = `https://lens.google.com/uploadbyurl?url=${encodeURIComponent(val)}`;
+                addSearchHistory('Google Lens', val, fullUrl);
+                window.open(fullUrl, '_blank', 'noopener,noreferrer');
+            } else {
+                window.open('https://lens.google.com/', '_blank', 'noopener,noreferrer');
+            }
+            input.value = '';
+        });
+
+        // Histórico Local em Tempo Real
+        const historyInput = document.getElementById('historySearchInput');
+        const historyDropdown = document.getElementById('historyDropdown');
+
+        function renderHistoryDropdown(filterText = '') {
+            const term = filterText.trim().toLowerCase();
+            const filtered = searchHistory.filter(item =>
+                item.query.toLowerCase().includes(term) || item.engine.toLowerCase().includes(term)
+            );
+
+            historyDropdown.innerHTML = '';
+
+            if (filtered.length === 0) {
+                historyDropdown.innerHTML = `
+                    <div class="p-3 text-center text-xs text-purple-300/60">
+                        ${searchHistory.length === 0
+                            ? 'Nenhuma busca registrada nesta página ainda.'
+                            : 'Nenhum resultado encontrado no histórico local.'}
+                        <p class="mt-1 text-[10px] text-purple-400/70">Dica: no Firefox, digite <strong>^</strong> na barra de endereços para buscar no histórico do navegador.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            filtered.slice(0, 12).forEach((item) => {
+                const row = document.createElement('a');
+                row.href = item.url;
+                row.target = '_blank';
+                row.rel = 'noopener noreferrer';
+                row.className = 'flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg hover:bg-purple-500/20 text-xs transition-colors';
+                row.innerHTML = `
+                    <div class="flex items-center gap-2 min-w-0">
+                        <span class="px-1.5 py-0.5 rounded bg-purple-500/25 text-purple-200 text-[10px] shrink-0">${item.engine}</span>
+                        <span class="text-purple-50 truncate">${item.query}</span>
+                    </div>
+                    <span class="text-[10px] text-purple-300/50 shrink-0">${item.date}</span>
+                `;
+                historyDropdown.appendChild(row);
+            });
+
+            // Botão limpar histórico
+            const footer = document.createElement('div');
+            footer.className = 'mt-1 pt-1 border-t border-purple-400/15 flex justify-end';
+            footer.innerHTML = `<button type="button" id="clearHistoryBtn" class="text-[10px] text-rose-300/80 hover:text-rose-200 px-2 py-1">Limpar histórico local</button>`;
+            historyDropdown.appendChild(footer);
+
+            footer.querySelector('#clearHistoryBtn').addEventListener('click', (e) => {
+                e.stopPropagation();
+                searchHistory = [];
+                localStorage.removeItem(HISTORY_KEY);
+                renderHistoryDropdown(historyInput.value);
+            });
+        }
+
+        historyInput.addEventListener('focus', () => {
+            renderHistoryDropdown(historyInput.value);
+            historyDropdown.classList.remove('hidden');
+        });
+
+        historyInput.addEventListener('input', () => {
+            renderHistoryDropdown(historyInput.value);
+            historyDropdown.classList.remove('hidden');
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!document.getElementById('historySearchContainer').contains(e.target)) {
+                historyDropdown.classList.add('hidden');
+            }
+        });
+
+        /* =========================================================
+           3. RELÓGIO DIGITAL, DATA E SAUDAÇÃO
+           ========================================================= */
+        function updateClock() {
+            const now = new Date();
+            const hours = now.getHours();
+            const timeStr = now.toLocaleTimeString('pt-BR', { hour12: false });
+            const dateStr = now.toLocaleDateString('pt-BR', {
+                weekday: 'long',
+                day: 'numeric',
+                month: 'long'
+            });
+
+            let greeting = 'Boa noite';
+            if (hours >= 5 && hours < 12) greeting = 'Bom dia';
+            else if (hours >= 12 && hours < 18) greeting = 'Boa tarde';
+
+            document.getElementById('clockDisplay').textContent = timeStr;
+            document.getElementById('dateDisplay').textContent = dateStr;
+            document.getElementById('greetingText').textContent = greeting;
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        /* =========================================================
+           4. BLOCO DE NOTAS RÁPIDAS (SCRATCHPAD)
+           ========================================================= */
+        const NOTES_KEY = 'ff_start_notes_v1';
+        const scratchpad = document.getElementById('scratchpad');
+        const notesSavedIndicator = document.getElementById('notesSavedIndicator');
+        let notesTimeout;
+
+        scratchpad.value = localStorage.getItem(NOTES_KEY) || '';
+
+        scratchpad.addEventListener('input', () => {
+            localStorage.setItem(NOTES_KEY, scratchpad.value);
+            notesSavedIndicator.classList.remove('opacity-0');
+            clearTimeout(notesTimeout);
+            notesTimeout = setTimeout(() => {
+                notesSavedIndicator.classList.add('opacity-0');
+            }, 1400);
+        });
+
+        /* =========================================================
+           5. MINI PLAYER DE SONS DE FOCO (WEB AUDIO API)
+           ========================================================= */
+        let audioCtx = null;
+        let currentSource = null;
+        let masterGain = null;
+        let activeSoundType = null;
+
+        const volumeSlider = document.getElementById('soundVolume');
+        const activeSoundLabel = document.getElementById('activeSoundLabel');
+        const soundNames = { brown: 'Ruído Marrom', rain: 'Chuva Suave', white: 'Ruído Branco' };
+
+        function stopFocusSound() {
+            if (currentSource) {
+                try { currentSource.stop(); } catch {}
+                currentSource.disconnect();
+                currentSource = null;
+            }
+            activeSoundType = null;
+            activeSoundLabel.textContent = 'Pausado';
+            document.querySelectorAll('.sound-btn').forEach(btn => {
+                btn.classList.remove('bg-purple-600/35', 'border-purple-400/60');
+                btn.querySelector('.sound-icon').textContent = '▶';
+            });
+        }
+
+        function playFocusSound(type) {
+            if (activeSoundType === type) {
+                stopFocusSound();
+                return;
+            }
+            stopFocusSound();
+
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+
+            const bufferSize = audioCtx.sampleRate * 3; // 3 segundos em loop
+            const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+            const data = buffer.getChannelData(0);
+
+            if (type === 'white') {
+                for (let i = 0; i < bufferSize; i++) {
+                    data[i] = (Math.random() * 2 - 1) * 0.25;
+                }
+            } else if (type === 'brown') {
+                let lastOut = 0.0;
+                for (let i = 0; i < bufferSize; i++) {
+                    const white = Math.random() * 2 - 1;
+                    data[i] = (lastOut + (0.02 * white)) / 1.02;
+                    lastOut = data[i];
+                    data[i] *= 2.8;
+                }
+            } else if (type === 'rain') {
+                // Ruído rosa filtrado para simular chuva suave
+                let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+                for (let i = 0; i < bufferSize; i++) {
+                    const white = Math.random() * 2 - 1;
+                    b0 = 0.99886 * b0 + white * 0.0555179;
+                    b1 = 0.99332 * b1 + white * 0.0750759;
+                    b2 = 0.96900 * b2 + white * 0.1538520;
+                    b3 = 0.86650 * b3 + white * 0.3104856;
+                    b4 = 0.55000 * b4 + white * 0.5329522;
+                    b5 = -0.7616 * b5 - white * 0.0168980;
+                    data[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.06;
+                    b6 = white * 0.115926;
+                }
+            }
+
+            const source = audioCtx.createBufferSource();
+            source.buffer = buffer;
+            source.loop = true;
+
+            const filter = audioCtx.createBiquadFilter();
+            filter.type = 'lowpass';
+            filter.frequency.value = type === 'rain' ? 1200 : (type === 'brown' ? 500 : 3500);
+
+            masterGain = audioCtx.createGain();
+            masterGain.gain.value = parseFloat(volumeSlider.value);
+
+            source.connect(filter);
+            filter.connect(masterGain);
+            masterGain.connect(audioCtx.destination);
+            source.start();
+
+            currentSource = source;
+            activeSoundType = type;
+            activeSoundLabel.textContent = `Tocando: ${soundNames[type]}`;
+
+            const activeBtn = document.querySelector(`.sound-btn[data-sound="${type}"]`);
+            if (activeBtn) {
+                activeBtn.classList.add('bg-purple-600/35', 'border-purple-400/60');
+                activeBtn.querySelector('.sound-icon').textContent = '⏸';
+            }
+        }
+
+        document.querySelectorAll('.sound-btn').forEach(btn => {
+            btn.addEventListener('click', () => playFocusSound(btn.dataset.sound));
+        });
+
+        volumeSlider.addEventListener('input', () => {
+            if (masterGain) {
+                masterGain.gain.value = parseFloat(volumeSlider.value);
+            }
+        });
+
+        /* =========================================================
+           6. TODO LIST (PERSISTÊNCIA NO LOCALSTORAGE)
+           ========================================================= */
+        const TODOS_KEY = 'ff_start_todos_v1';
+        let todos = [];
+        try {
+            todos = JSON.parse(localStorage.getItem(TODOS_KEY)) || [];
+        } catch {
+            todos = [];
+        }
+
+        function saveTodos() {
+            localStorage.setItem(TODOS_KEY, JSON.stringify(todos));
+        }
+
+        function renderTodos() {
+            const list = document.getElementById('todoList');
+            const stats = document.getElementById('todoStats');
+            list.innerHTML = '';
+
+            const completedCount = todos.filter(t => t.done).length;
+            const pendingCount = todos.length - completedCount;
+            stats.textContent = `${pendingCount} pendente${pendingCount !== 1 ? 's' : ''} • ${completedCount} concluída${completedCount !== 1 ? 's' : ''}`;
+
+            if (todos.length === 0) {
+                list.innerHTML = `<li class="text-center text-xs text-purple-300/45 py-6">Nenhuma tarefa por enquanto. Adicione uma acima!</li>`;
+                return;
+            }
+
+            todos.forEach((todo) => {
+                const li = document.createElement('li');
+                li.className = 'group flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-white/[0.03] hover:bg-white/[0.07] border border-purple-400/10 transition-all';
+                li.innerHTML = `
+                    <label class="flex items-center gap-2.5 flex-1 min-w-0 cursor-pointer">
+                        <input type="checkbox" ${todo.done ? 'checked' : ''} class="w-4 h-4 rounded accent-purple-500 cursor-pointer shrink-0">
+                        <span class="text-sm truncate transition-all ${todo.done ? 'line-through text-purple-300/40' : 'text-purple-50'}">
+                            ${todo.text.replace(/</g, '&lt;').replace(/>/g, '&gt;')}
+                        </span>
+                    </label>
+                    <button class="delete-todo-btn opacity-60 group-hover:opacity-100 p-1 rounded-lg text-purple-300/70 hover:text-rose-400 hover:bg-rose-500/10 transition-all" title="Excluir tarefa">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                    </button>
+                `;
+
+                li.querySelector('input[type="checkbox"]').addEventListener('change', () => {
+                    todo.done = !todo.done;
+                    saveTodos();
+                    renderTodos();
+                });
+
+                li.querySelector('.delete-todo-btn').addEventListener('click', () => {
+                    todos = todos.filter(t => t.id !== todo.id);
+                    saveTodos();
+                    renderTodos();
+                });
+
+                list.appendChild(li);
+            });
+        }
+
+        document.getElementById('todoForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const input = document.getElementById('todoInput');
+            const text = input.value.trim();
+            if (!text) return;
+            todos.unshift({ id: Date.now(), text, done: false });
+            saveTodos();
+            renderTodos();
+            input.value = '';
+        });
+
+        /* =========================================================
+           7. CHAT RÁPIDO COM O GEMINI (API GEMINI)
+           ========================================================= */
+        const chatMessages = document.getElementById('chatMessages');
+        const chatForm = document.getElementById('chatForm');
+        const chatInput = document.getElementById('chatInput');
+        const chatLoading = document.getElementById('chatLoading');
+        const chatSendBtn = document.getElementById('chatSendBtn');
+        let chatHistory = [];
+
+        function formatMessageText(text) {
+            let safe = text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            // Blocos de código ```
+            safe = safe.replace(/```([\s\S]*?)```/g, '<pre class="bg-black/40 border border-purple-400/20 rounded-lg p-2 my-1.5 overflow-x-auto text-[11px] font-mono text-purple-100"><code>$1</code></pre>');
+            // Código inline `
+            safe = safe.replace(/`([^`]+)`/g, '<code class="bg-black/40 px-1 py-0.5 rounded text-[11px] font-mono text-fuchsia-200">$1</code>');
+            // Negrito **
+            safe = safe.replace(/\*\*([^*]+)\*\*/g, '<strong class="font-semibold text-white">$1</strong>');
+            // Quebras de linha
+            safe = safe.replace(/\n/g, '<br>');
+            return safe;
+        }
+
+        function appendChatMessage(role, text) {
+            const div = document.createElement('div');
+            if (role === 'user') {
+                div.className = 'ml-6 bg-purple-600/35 border border-purple-400/30 rounded-xl rounded-tr-sm p-2.5 text-white text-xs leading-relaxed';
+            } else {
+                div.className = 'mr-4 bg-white/[0.06] border border-purple-400/15 rounded-xl rounded-tl-sm p-2.5 text-purple-100 text-xs leading-relaxed';
+            }
+            div.innerHTML = formatMessageText(text);
+            chatMessages.appendChild(div);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        async function callGeminiAPI(prompt) {
+            const apiKey = "";
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+            chatHistory.push({ role: 'user', parts: [{ text: prompt }] });
+
+            const payload = {
+                contents: chatHistory,
+                systemInstruction: {
+                    parts: [{ text: "Você é um assistente rápido, direto e prestativo integrado à página inicial do navegador Firefox do usuário. Responda sempre em português do Brasil de forma concisa e clara." }]
+                }
+            };
+
+            const delays = [1000, 2000, 4000, 8000, 16000];
+            for (let attempt = 0; attempt <= delays.length; attempt++) {
+                try {
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (!response.ok) {
+                        if (response.status === 429 && attempt < delays.length) {
+                            await new Promise(r => setTimeout(r, delays[attempt]));
+                            continue;
+                        }
+                        throw new Error(`HTTP ${response.status}`);
+                    }
+
+                    const data = await response.json();
+                    const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+                    if (reply) {
+                        chatHistory.push({ role: 'model', parts: [{ text: reply }] });
+                        return reply;
+                    }
+                    throw new Error('Resposta vazia');
+                } catch (err) {
+                    if (attempt < delays.length) {
+                        await new Promise(r => setTimeout(r, delays[attempt]));
+                        continue;
+                    }
+                    chatHistory.pop();
+                    return 'Não foi possível conectar ao Gemini agora. Verifique sua conexão ou chave de API.';
+                }
+            }
+        }
+
+        chatForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const text = chatInput.value.trim();
+            if (!text) return;
+
+            appendChatMessage('user', text);
+            chatInput.value = '';
+            chatInput.disabled = true;
+            chatSendBtn.disabled = true;
+            chatLoading.classList.remove('hidden');
+
+            const reply = await callGeminiAPI(text);
+
+            chatLoading.classList.add('hidden');
+            appendChatMessage('model', reply);
+            chatInput.disabled = false;
+            chatSendBtn.disabled = false;
+            chatInput.focus();
+        });
+
+        document.getElementById('clearChatBtn').addEventListener('click', () => {
+            chatHistory = [];
+            chatMessages.innerHTML = `
+                <div class="bg-purple-500/15 border border-purple-400/20 rounded-xl rounded-tl-sm p-2.5 text-purple-100/90 text-xs leading-relaxed">
+                    Conversa limpa! Como posso ajudar agora?
+                </div>
+            `;
+        });
+
+        /* =========================================================
+           8. TIMER POMODORO (ANEL SVG + BIPE WEB AUDIO API)
+           ========================================================= */
+        const POMO_MODES = {
+            focus: { label: 'Foco', seconds: 25 * 60 },
+            short: { label: 'Pausa Curta', seconds: 5 * 60 },
+            long:  { label: 'Pausa Longa', seconds: 15 * 60 }
+        };
+
+        const POMO_STATS_KEY = 'ff_start_pomo_stats_v1';
+        let currentMode = 'focus';
+        let totalSeconds = POMO_MODES.focus.seconds;
+        let remainingSeconds = totalSeconds;
+        let pomoInterval = null;
+        let isRunning = false;
+
+        const pomoRing = document.getElementById('pomodoroRing');
+        const radius = 68;
+        const circumference = 2 * Math.PI * radius;
+        pomoRing.style.strokeDasharray = `${circumference} ${circumference}`;
+        pomoRing.style.strokeDashoffset = 0;
+
+        function getTodayKey() {
+            return new Date().toISOString().slice(0, 10);
+        }
+
+        function loadPomoCount() {
+            try {
+                const stats = JSON.parse(localStorage.getItem(POMO_STATS_KEY)) || {};
+                return stats[getTodayKey()] || 0;
+            } catch {
+                return 0;
+            }
+        }
+
+        function incrementPomoCount() {
+            const today = getTodayKey();
+            let stats = {};
+            try { stats = JSON.parse(localStorage.getItem(POMO_STATS_KEY)) || {}; } catch {}
+            stats[today] = (stats[today] || 0) + 1;
+            localStorage.setItem(POMO_STATS_KEY, JSON.stringify(stats));
+            updatePomoBadge();
+        }
+
+        function updatePomoBadge() {
+            document.getElementById('pomodoroCountBadge').textContent = `🍅 ${loadPomoCount()} hoje`;
+        }
+
+        function playChime() {
+            try {
+                const ctx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+                if (ctx.state === 'suspended') ctx.resume();
+
+                const notes = [523.25, 659.25, 783.99]; // Dó, Mi, Sol
+                notes.forEach((freq, i) => {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, ctx.currentTime + i * 0.16);
+                    gain.gain.setValueAtTime(0.001, ctx.currentTime + i * 0.16);
+                    gain.gain.exponentialRampToValueAtTime(0.18, ctx.currentTime + i * 0.16 + 0.04);
+                    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.16 + 0.6);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(ctx.currentTime + i * 0.16);
+                    osc.stop(ctx.currentTime + i * 0.16 + 0.65);
+                });
+            } catch {}
+        }
+
+        function updatePomodoroDisplay() {
+            const mins = Math.floor(remainingSeconds / 60).toString().padStart(2, '0');
+            const secs = (remainingSeconds % 60).toString().padStart(2, '0');
+            document.getElementById('pomodoroTime').textContent = `${mins}:${secs}`;
+
+            const progress = remainingSeconds / totalSeconds;
+            pomoRing.style.strokeDashoffset = circumference * (1 - progress);
+        }
+
+        function setPomodoroMode(mode) {
+            clearInterval(pomoInterval);
+            isRunning = false;
+            currentMode = mode;
+            totalSeconds = POMO_MODES[mode].seconds;
+            remainingSeconds = totalSeconds;
+
+            document.querySelectorAll('.pomo-mode-btn').forEach(btn => {
+                if (btn.dataset.mode === mode) {
+                    btn.classList.add('bg-purple-600', 'text-white');
+                    btn.classList.remove('text-purple-200/70');
+                } else {
+                    btn.classList.remove('bg-purple-600', 'text-white');
+                    btn.classList.add('text-purple-200/70');
+                }
+            });
+
+            document.getElementById('pomoToggleBtn').textContent = 'Iniciar';
+            document.getElementById('pomodoroStatus').textContent = 'Pronto';
+            updatePomodoroDisplay();
+        }
+
+        document.querySelectorAll('.pomo-mode-btn').forEach(btn => {
+            btn.addEventListener('click', () => setPomodoroMode(btn.dataset.mode));
+        });
+
+        document.getElementById('pomoToggleBtn').addEventListener('click', () => {
+            const btn = document.getElementById('pomoToggleBtn');
+            const status = document.getElementById('pomodoroStatus');
+
+            if (isRunning) {
+                clearInterval(pomoInterval);
+                isRunning = false;
+                btn.textContent = 'Continuar';
+                status.textContent = 'Pausado';
+            } else {
+                isRunning = true;
+                btn.textContent = 'Pausar';
+                status.textContent = POMO_MODES[currentMode].label;
+
+                pomoInterval = setInterval(() => {
+                    remainingSeconds--;
+                    updatePomodoroDisplay();
+
+                    if (remainingSeconds <= 0) {
+                        clearInterval(pomoInterval);
+                        isRunning = false;
+                        btn.textContent = 'Iniciar';
+                        status.textContent = 'Concluído!';
+                        playChime();
+                        if (currentMode === 'focus') {
+                            incrementPomoCount();
+                        }
+                    }
+                }, 1000);
+            }
+        });
+
+        document.getElementById('pomoResetBtn').addEventListener('click', () => {
+            setPomodoroMode(currentMode);
+        });
+
+        /* =========================================================
+           INICIALIZAÇÃO
+           ========================================================= */
+        renderShortcuts();
+        renderTodos();
+        updatePomoBadge();
+        updatePomodoroDisplay();
+    </script>
+</body>
+</html>
