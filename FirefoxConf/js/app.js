@@ -30,8 +30,8 @@
         app.features.initShortcuts(sharedDeps);
         app.features.initSearch(sharedDeps);
         app.features.initClock(sharedDeps);
-        app.features.initScratchpad(sharedDeps);
         app.features.initFocusSounds(sharedDeps);
+        app.features.initPhotoFrame(sharedDeps);
         app.features.initTodoList(sharedDeps);
         app.features.initGeminiChat(sharedDeps);
         app.features.initPomodoro(sharedDeps);

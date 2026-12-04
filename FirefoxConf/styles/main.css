@@ -1,29 +1,29 @@
 :root {
-    --bg-deep-950: #130428;
-    --bg-deep-900: #1a0633;
-    --bg-deep-850: #1f093d;
-    --text-primary: #f3e8ff;
-    --accent-purple: #c084fc;
-    --accent-purple-light: #e9d5ff;
-    --glass-surface: rgba(255, 255, 255, 0.045);
-    --glass-border: rgba(192, 132, 252, 0.16);
-    --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
-    --input-surface: rgba(19, 4, 40, 0.55);
-    --input-surface-focus: rgba(31, 9, 61, 0.8);
-    --input-border: rgba(192, 132, 252, 0.22);
-    --input-border-focus: rgba(192, 132, 252, 0.65);
-    --input-ring-focus: rgba(168, 85, 247, 0.18);
+    --bg-blueberry-950: #141824;
+    --bg-blueberry-900: #1b2030;
+    --bg-blueberry-850: #22283d;
+    --text-primary: #e4eaf8;
+    --accent-blueberry: #5294e2;
+    --accent-blueberry-light: #89aaff;
+    --glass-surface: rgba(38, 45, 66, 0.52);
+    --glass-border: rgba(120, 152, 235, 0.18);
+    --glass-shadow: 0 8px 32px rgba(8, 11, 20, 0.42);
+    --input-surface: rgba(20, 24, 36, 0.62);
+    --input-surface-focus: rgba(28, 34, 52, 0.88);
+    --input-border: rgba(120, 152, 235, 0.22);
+    --input-border-focus: rgba(82, 148, 226, 0.75);
+    --input-ring-focus: rgba(82, 148, 226, 0.22);
     --scrollbar-track: rgba(255, 255, 255, 0.02);
-    --scrollbar-thumb: rgba(192, 132, 252, 0.25);
-    --scrollbar-thumb-hover: rgba(192, 132, 252, 0.45);
-    --slider-track: rgba(192, 132, 252, 0.2);
+    --scrollbar-thumb: rgba(120, 152, 235, 0.28);
+    --scrollbar-thumb-hover: rgba(120, 152, 235, 0.48);
+    --slider-track: rgba(120, 152, 235, 0.24);
 }
 
 body {
     background:
-        radial-gradient(circle at 15% 15%, rgba(139, 92, 246, 0.16) 0%, transparent 45%),
-        radial-gradient(circle at 85% 85%, rgba(168, 85, 247, 0.14) 0%, transparent 45%),
-        linear-gradient(135deg, var(--bg-deep-950) 0%, var(--bg-deep-900) 50%, var(--bg-deep-850) 100%);
+        radial-gradient(circle at 14% 16%, rgba(82, 148, 226, 0.16) 0%, transparent 46%),
+        radial-gradient(circle at 86% 84%, rgba(100, 142, 247, 0.14) 0%, transparent 46%),
+        linear-gradient(135deg, var(--bg-blueberry-950) 0%, var(--bg-blueberry-900) 52%, var(--bg-blueberry-850) 100%);
     background-attachment: fixed;
     color: var(--text-primary);
     font-family: 'Inter', sans-serif;
@@ -76,7 +76,7 @@ body {
     transform-origin: 50% 50%;
 }
 
-input[type="range"].purple-slider {
+input[type="range"].blueberry-slider {
     -webkit-appearance: none;
     appearance: none;
     background: var(--slider-track);
@@ -85,35 +85,35 @@ input[type="range"].purple-slider {
     outline: none;
 }
 
-input[type="range"].purple-slider::-webkit-slider-thumb {
+input[type="range"].blueberry-slider::-webkit-slider-thumb {
     -webkit-appearance: none;
     appearance: none;
     width: 12px;
     height: 12px;
     border-radius: 50%;
-    background: var(--accent-purple);
+    background: var(--accent-blueberry);
     cursor: pointer;
     transition: transform 0.15s ease;
 }
 
-input[type="range"].purple-slider::-webkit-slider-thumb:hover {
+input[type="range"].blueberry-slider::-webkit-slider-thumb:hover {
     transform: scale(1.2);
-    background: var(--accent-purple-light);
+    background: var(--accent-blueberry-light);
 }
 
-input[type="range"].purple-slider::-moz-range-thumb {
+input[type="range"].blueberry-slider::-moz-range-thumb {
     width: 12px;
     height: 12px;
     border: none;
     border-radius: 50%;
-    background: var(--accent-purple);
+    background: var(--accent-blueberry);
     cursor: pointer;
     transition: transform 0.15s ease;
 }
 
-input[type="range"].purple-slider::-moz-range-thumb:hover {
+input[type="range"].blueberry-slider::-moz-range-thumb:hover {
     transform: scale(1.2);
-    background: var(--accent-purple-light);
+    background: var(--accent-blueberry-light);
 }
 
 @keyframes pulseDot {

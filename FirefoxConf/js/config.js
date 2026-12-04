@@ -6,14 +6,14 @@
     root.StartPage.CONFIG = Object.freeze({
         storageKeys: Object.freeze({
             shortcuts: 'ff_start_shortcuts_v1',
-            searchHistory: 'ff_start_search_history_v1',
-            notes: 'ff_start_notes_v1',
             todos: 'ff_start_todos_v1',
             pomodoroStats: 'ff_start_pomo_stats_v1',
-            soundVolume: 'ff_start_sound_volume_v1'
+            pomodoroConfig: 'ff_start_pomo_config_v1',
+            soundVolume: 'ff_start_sound_volume_v1',
+            photo: 'ff_start_photo_v1'
         }),
         shortcuts: Object.freeze({
-            defaultFallbackColor: '#7c3aed',
+            defaultFallbackColor: '#5294e2',
             faviconEndpoint: 'https://www.google.com/s2/favicons?sz=64&domain=',
             defaults: Object.freeze([
                 Object.freeze({ name: 'Teams', url: 'https://teams.microsoft.com', color: '#5b5fc7' }),
@@ -35,8 +35,6 @@
             ])
         }),
         search: Object.freeze({
-            maxHistoryItems: 50,
-            maxVisibleHistoryItems: 12,
             engines: Object.freeze({
                 duckduckgo: 'https://duckduckgo.com/?q=',
                 twitter: 'https://x.com/search?q=',
@@ -54,9 +52,6 @@
             afternoonStartHour: 12,
             eveningStartHour: 18
         }),
-        scratchpad: Object.freeze({
-            savedIndicatorDurationMs: 1400
-        }),
         audio: Object.freeze({
             defaultVolume: 0.35,
             bufferDurationSeconds: 3,
@@ -69,6 +64,10 @@
             chimeStepSeconds: 0.16,
             chimeDurationSeconds: 0.65
         }),
+        photoFrame: Object.freeze({
+            maxDimensionPx: 960,
+            quality: 0.86
+        }),
         gemini: Object.freeze({
             apiKey: '',
             model: 'gemini-3-flash-preview',
@@ -78,10 +77,12 @@
         pomodoro: Object.freeze({
             ringRadius: 68,
             tickIntervalMs: 250,
-            durationsSeconds: Object.freeze({
-                focus: 25 * 60,
-                short: 5 * 60,
-                long: 15 * 60
+            minMinutes: 1,
+            maxMinutes: 180,
+            defaultMinutes: Object.freeze({
+                focus: 25,
+                short: 5,
+                long: 15
             })
         })
     });

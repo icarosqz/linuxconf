@@ -50,7 +50,7 @@
             const token = match[0];
             if (token.startsWith('`')) {
                 const code = document.createElement('code');
-                code.className = 'bg-black/40 px-1 py-0.5 rounded text-[11px] font-mono text-fuchsia-200';
+                code.className = 'bg-black/40 px-1 py-0.5 rounded text-[11px] font-mono text-blueberry-200';
                 code.textContent = token.slice(1, -1);
                 container.appendChild(code);
             } else {
@@ -91,7 +91,7 @@
             }
 
             const pre = document.createElement('pre');
-            pre.className = 'bg-black/40 border border-purple-400/20 rounded-lg p-2 my-1.5 overflow-x-auto text-[11px] font-mono text-purple-100';
+            pre.className = 'bg-black/40 border border-blueberry-400/20 rounded-lg p-2 my-1.5 overflow-x-auto text-[11px] font-mono text-blueberry-100';
             const code = document.createElement('code');
             code.textContent = match[1].trimEnd();
             pre.appendChild(code);

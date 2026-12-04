@@ -5,9 +5,8 @@
 
     root.StartPage.STRINGS = Object.freeze({
         locale: 'pt-BR',
-        pageTitle: 'Nova Aba — Firefox Start Page',
+        pageTitle: 'New Tab',
         quickAccess: Object.freeze({
-            title: 'Acesso Rápido',
             editTitle: 'Editar atalhos',
             modalTitle: 'Editar Atalhos Rápidos',
             closeAriaLabel: 'Fechar',
@@ -18,48 +17,29 @@
             saveButton: 'Salvar Alterações'
         }),
         search: Object.freeze({
-            title: 'Buscas Rápidas',
-            hint: 'Enter abre em nova aba',
             submitAriaLabel: 'Pesquisar',
             engines: Object.freeze({
                 duckduckgo: Object.freeze({
                     name: 'DuckDuckGo',
-                    title: 'DuckDuckGo',
                     placeholder: 'Pesquisar no DuckDuckGo...'
                 }),
                 twitter: Object.freeze({
                     name: 'Twitter / X',
-                    title: 'Twitter / X',
                     placeholder: 'Pesquisar no Twitter / X...'
                 }),
                 marketplace: Object.freeze({
                     name: 'Marketplace',
-                    title: 'Facebook Marketplace',
                     placeholder: 'Pesquisar no Facebook Marketplace...'
                 }),
                 googleWeb: Object.freeze({
                     name: 'Google Web',
-                    title: 'Google Web (udm=14 sem IA)',
                     placeholder: 'Pesquisar no Google Web (udm=14)...'
                 })
             }),
             lens: Object.freeze({
                 name: 'Google Lens',
-                title: 'Google Lens',
                 placeholder: 'Google Lens (cole URL da imagem ou dê Enter)...',
                 submitTitle: 'Abrir Google Lens'
-            }),
-            history: Object.freeze({
-                title: 'Histórico de buscas desta página',
-                placeholder: 'Pesquisar no Histórico local...',
-                tipBadge: 'Dica: ^',
-                tipTooltip: "No Firefox, digite '^ ' na barra de endereços para buscar no histórico nativo",
-                emptyAll: 'Nenhuma busca registrada nesta página ainda.',
-                emptyFiltered: 'Nenhum resultado encontrado no histórico local.',
-                tipPrefix: 'Dica: no Firefox, digite ',
-                tipKey: '^',
-                tipSuffix: ' na barra de endereços para buscar no histórico do navegador.',
-                clearButton: 'Limpar histórico local'
             })
         }),
         clock: Object.freeze({
@@ -69,13 +49,7 @@
                 evening: 'Boa noite'
             })
         }),
-        scratchpad: Object.freeze({
-            title: 'Notas Rápidas',
-            savedIndicator: 'Salvo',
-            placeholder: 'Anote ideias, links ou lembretes rápidos aqui...'
-        }),
         focusSounds: Object.freeze({
-            title: 'Sons de Foco',
             statusPaused: 'Pausado',
             statusPlayingPrefix: 'Tocando: ',
             volumeAriaLabel: 'Volume dos sons de foco',
@@ -85,8 +59,13 @@
                 white: 'Ruído Branco'
             })
         }),
+        photoFrame: Object.freeze({
+            addLabel: 'Adicionar foto',
+            changeTitle: 'Trocar foto',
+            removeTitle: 'Remover foto',
+            imageAlt: 'Foto personalizada'
+        }),
         todoList: Object.freeze({
-            title: 'Lista de Tarefas',
             inputPlaceholder: 'Adicionar nova tarefa...',
             addButton: 'Adicionar',
             emptyState: 'Nenhuma tarefa por enquanto. Adicione uma acima!',
@@ -98,11 +77,8 @@
             statsSeparator: ' • '
         }),
         geminiChat: Object.freeze({
-            title: 'Chat Gemini',
             clearButton: 'Limpar',
             clearTitle: 'Limpar conversa',
-            welcomeMessage: 'Olá! Sou o Gemini. Pergunte qualquer coisa rápida sem sair da sua página inicial.',
-            clearedMessage: 'Conversa limpa! Como posso ajudar agora?',
             loadingText: 'Gemini pensando',
             inputPlaceholder: 'Pergunte ao Gemini...',
             sendAriaLabel: 'Enviar',
@@ -110,20 +86,20 @@
             systemInstruction: 'Você é um assistente rápido, direto e prestativo integrado à página inicial do navegador Firefox do usuário. Responda sempre em português do Brasil de forma concisa e clara.'
         }),
         pomodoro: Object.freeze({
-            title: 'Pomodoro',
             badgeTitle: 'Pomodoros concluídos hoje',
             badgeUnit: 'hoje',
+            minuteSuffix: 'm',
             modes: Object.freeze({
                 focus: Object.freeze({
-                    button: 'Foco 25m',
+                    shortName: 'Foco',
                     label: 'Foco'
                 }),
                 short: Object.freeze({
-                    button: 'Pausa 5m',
+                    shortName: 'Pausa',
                     label: 'Pausa Curta'
                 }),
                 long: Object.freeze({
-                    button: 'Longa 15m',
+                    shortName: 'Longa',
                     label: 'Pausa Longa'
                 })
             }),
@@ -137,6 +113,17 @@
                 pause: 'Pausar',
                 resume: 'Continuar',
                 resetTitle: 'Resetar timer'
+            }),
+            settings: Object.freeze({
+                openTitle: 'Configurar Pomodoro',
+                modalTitle: 'Configurar Pomodoro',
+                closeAriaLabel: 'Fechar',
+                focusLabel: 'Foco (minutos)',
+                shortLabel: 'Pausa curta (minutos)',
+                longLabel: 'Pausa longa (minutos)',
+                resetButton: 'Restaurar Padrão',
+                cancelButton: 'Cancelar',
+                saveButton: 'Salvar'
             })
         })
     });

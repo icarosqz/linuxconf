@@ -25,8 +25,8 @@
             soundButtons.forEach((button) => {
                 const isActive = button.dataset.sound === activeTrack;
                 const icon = button.querySelector('.sound-icon');
-                button.classList.toggle('bg-purple-600/35', isActive);
-                button.classList.toggle('border-purple-400/60', isActive);
+                button.classList.toggle('bg-blueberry-500/30', isActive);
+                button.classList.toggle('border-blueberry-400/60', isActive);
                 if (icon) {
                     icon.textContent = isActive ? PAUSE_SYMBOL : PLAY_SYMBOL;
                 }

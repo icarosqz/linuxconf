@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title></title>
+    <link rel="icon" type="image/svg+xml" href="assets/firefox-favicon.svg">
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="styles/tailwind.config.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -21,170 +22,131 @@
     <script defer src="js/features/shortcuts.js"></script>
     <script defer src="js/features/search.js"></script>
     <script defer src="js/features/clock.js"></script>
-    <script defer src="js/features/scratchpad.js"></script>
     <script defer src="js/features/focusSounds.js"></script>
+    <script defer src="js/features/photoFrame.js"></script>
     <script defer src="js/features/todoList.js"></script>
     <script defer src="js/features/geminiChat.js"></script>
     <script defer src="js/features/pomodoro.js"></script>
     <script defer src="js/app.js"></script>
 </head>
-<body class="min-h-screen lg:h-screen lg:overflow-hidden antialiased selection:bg-purple-500/40 selection:text-white">
+<body class="min-h-screen lg:h-screen lg:overflow-hidden antialiased selection:bg-blueberry-500/40 selection:text-white">
     <main class="w-full min-h-screen lg:h-full p-3 sm:p-4 grid grid-cols-1 lg:grid-cols-[38fr_18fr_44fr] gap-4">
         <section class="flex flex-col gap-4 min-h-0">
-            <div class="glass-card rounded-2xl p-4 flex flex-col gap-3 shrink-0">
-                <div class="flex items-center justify-between">
-                    <div class="flex items-center gap-2">
-                        <span class="w-2 h-2 rounded-full bg-purple-400 shadow-[0_0_8px_#c084fc]"></span>
-                        <h2 data-i18n="quickAccess.title" class="text-xs font-semibold uppercase tracking-wider text-purple-200/80"></h2>
-                    </div>
-                    <button id="openShortcutsModalBtn" type="button" data-i18n-title="quickAccess.editTitle" data-i18n-aria-label="quickAccess.editTitle" class="p-1.5 rounded-lg text-purple-300/70 hover:text-white hover:bg-white/10 transition-colors">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
-                        </svg>
-                    </button>
-                </div>
+            <div class="glass-card rounded-2xl p-4 flex-1 flex flex-col min-h-0 relative">
+                <button id="openShortcutsModalBtn" type="button" data-i18n-title="quickAccess.editTitle" data-i18n-aria-label="quickAccess.editTitle" class="absolute top-3 right-3 z-10 p-1.5 rounded-lg text-blueberry-300/65 hover:text-white hover:bg-white/10 transition-colors">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                    </svg>
+                </button>
 
-                <div id="shortcutsGrid" class="grid grid-cols-4 sm:grid-cols-8 gap-2"></div>
+                <div id="shortcutsGrid" class="flex-1 grid grid-cols-4 gap-2 sm:gap-3 content-center pt-2"></div>
             </div>
 
-            <div class="glass-card rounded-2xl p-4 flex-1 flex flex-col justify-center gap-3 min-h-0">
-                <div class="flex items-center justify-between mb-0.5">
-                    <div class="flex items-center gap-2">
-                        <span class="w-2 h-2 rounded-full bg-fuchsia-400 shadow-[0_0_8px_#e879f9]"></span>
-                        <h2 data-i18n="search.title" class="text-xs font-semibold uppercase tracking-wider text-purple-200/80"></h2>
-                    </div>
-                    <span data-i18n="search.hint" class="text-[11px] text-purple-300/50"></span>
-                </div>
+            <div class="glass-card rounded-2xl p-3 shrink-0 flex flex-col gap-1.5">
+                <form class="search-form glass-input rounded-full px-3.5 py-1.5 flex items-center gap-2" data-engine-key="duckduckgo">
+                    <input type="text" data-i18n-placeholder="search.engines.duckduckgo.placeholder" class="w-full bg-transparent text-xs sm:text-sm text-blueberry-50 placeholder-blueberry-300/45 focus:outline-none">
+                    <button type="submit" class="text-blueberry-300/50 hover:text-blueberry-200 transition-colors shrink-0" data-i18n-aria-label="search.submitAriaLabel">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                    </button>
+                </form>
 
-                <div class="flex flex-col gap-2.5">
-                    <form class="search-form glass-input rounded-full px-3.5 py-2 flex items-center gap-3" data-engine-key="duckduckgo">
-                        <div class="w-5 h-5 shrink-0 flex items-center justify-center text-orange-400" data-i18n-title="search.engines.duckduckgo.title">
-                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/></svg>
-                        </div>
-                        <input type="text" data-i18n-placeholder="search.engines.duckduckgo.placeholder" class="w-full bg-transparent text-sm text-purple-50 placeholder-purple-300/45 focus:outline-none">
-                        <button type="submit" class="text-purple-300/50 hover:text-purple-200 transition-colors" data-i18n-aria-label="search.submitAriaLabel">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
-                        </button>
-                    </form>
+                <form class="search-form glass-input rounded-full px-3.5 py-1.5 flex items-center gap-2" data-engine-key="twitter">
+                    <input type="text" data-i18n-placeholder="search.engines.twitter.placeholder" class="w-full bg-transparent text-xs sm:text-sm text-blueberry-50 placeholder-blueberry-300/45 focus:outline-none">
+                    <button type="submit" class="text-blueberry-300/50 hover:text-blueberry-200 transition-colors shrink-0" data-i18n-aria-label="search.submitAriaLabel">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                    </button>
+                </form>
 
-                    <form class="search-form glass-input rounded-full px-3.5 py-2 flex items-center gap-3" data-engine-key="twitter">
-                        <div class="w-5 h-5 shrink-0 flex items-center justify-center text-sky-300" data-i18n-title="search.engines.twitter.title">
-                            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-                        </div>
-                        <input type="text" data-i18n-placeholder="search.engines.twitter.placeholder" class="w-full bg-transparent text-sm text-purple-50 placeholder-purple-300/45 focus:outline-none">
-                        <button type="submit" class="text-purple-300/50 hover:text-purple-200 transition-colors" data-i18n-aria-label="search.submitAriaLabel">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
-                        </button>
-                    </form>
+                <form class="search-form glass-input rounded-full px-3.5 py-1.5 flex items-center gap-2" data-engine-key="marketplace">
+                    <input type="text" data-i18n-placeholder="search.engines.marketplace.placeholder" class="w-full bg-transparent text-xs sm:text-sm text-blueberry-50 placeholder-blueberry-300/45 focus:outline-none">
+                    <button type="submit" class="text-blueberry-300/50 hover:text-blueberry-200 transition-colors shrink-0" data-i18n-aria-label="search.submitAriaLabel">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                    </button>
+                </form>
 
-                    <form class="search-form glass-input rounded-full px-3.5 py-2 flex items-center gap-3" data-engine-key="marketplace">
-                        <div class="w-5 h-5 shrink-0 flex items-center justify-center text-blue-400" data-i18n-title="search.engines.marketplace.title">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
-                        </div>
-                        <input type="text" data-i18n-placeholder="search.engines.marketplace.placeholder" class="w-full bg-transparent text-sm text-purple-50 placeholder-purple-300/45 focus:outline-none">
-                        <button type="submit" class="text-purple-300/50 hover:text-purple-200 transition-colors" data-i18n-aria-label="search.submitAriaLabel">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
-                        </button>
-                    </form>
+                <form id="lensForm" class="glass-input rounded-full px-3.5 py-1.5 flex items-center gap-2">
+                    <input id="lensInput" type="text" data-i18n-placeholder="search.lens.placeholder" class="w-full bg-transparent text-xs sm:text-sm text-blueberry-50 placeholder-blueberry-300/45 focus:outline-none">
+                    <button type="submit" class="text-blueberry-300/50 hover:text-blueberry-200 transition-colors shrink-0" data-i18n-title="search.lens.submitTitle" data-i18n-aria-label="search.lens.submitTitle">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                    </button>
+                </form>
 
-                    <div class="relative" id="historySearchContainer">
-                        <div class="glass-input rounded-full px-3.5 py-2 flex items-center gap-3">
-                            <div class="w-5 h-5 shrink-0 flex items-center justify-center text-amber-300" data-i18n-title="search.history.title">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                            </div>
-                            <input id="historySearchInput" type="text" autocomplete="off" data-i18n-placeholder="search.history.placeholder" class="w-full bg-transparent text-sm text-purple-50 placeholder-purple-300/45 focus:outline-none">
-                            <span data-i18n="search.history.tipBadge" data-i18n-title="search.history.tipTooltip" class="text-[10px] px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-200/80 border border-purple-400/20 shrink-0 cursor-help"></span>
-                        </div>
-
-                        <div id="historyDropdown" class="hidden absolute left-0 right-0 mt-1.5 z-30 rounded-xl bg-[#1a0736]/95 backdrop-blur-xl border border-purple-400/30 shadow-2xl max-h-52 overflow-y-auto p-1.5"></div>
-                    </div>
-
-                    <form id="lensForm" class="glass-input rounded-full px-3.5 py-2 flex items-center gap-3">
-                        <div class="w-5 h-5 shrink-0 flex items-center justify-center text-emerald-400" data-i18n-title="search.lens.title">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
-                        </div>
-                        <input id="lensInput" type="text" data-i18n-placeholder="search.lens.placeholder" class="w-full bg-transparent text-sm text-purple-50 placeholder-purple-300/45 focus:outline-none">
-                        <button type="submit" class="text-purple-300/50 hover:text-emerald-300 transition-colors" data-i18n-title="search.lens.submitTitle" data-i18n-aria-label="search.lens.submitTitle">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
-                        </button>
-                    </form>
-
-                    <form class="search-form glass-input rounded-full px-3.5 py-2 flex items-center gap-3" data-engine-key="googleWeb">
-                        <div class="w-5 h-5 shrink-0 flex items-center justify-center text-purple-300" data-i18n-title="search.engines.googleWeb.title">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"></path></svg>
-                        </div>
-                        <input type="text" data-i18n-placeholder="search.engines.googleWeb.placeholder" class="w-full bg-transparent text-sm text-purple-50 placeholder-purple-300/45 focus:outline-none">
-                        <button type="submit" class="text-purple-300/50 hover:text-purple-200 transition-colors" data-i18n-aria-label="search.submitAriaLabel">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
-                        </button>
-                    </form>
-                </div>
+                <form class="search-form glass-input rounded-full px-3.5 py-1.5 flex items-center gap-2" data-engine-key="googleWeb">
+                    <input type="text" data-i18n-placeholder="search.engines.googleWeb.placeholder" class="w-full bg-transparent text-xs sm:text-sm text-blueberry-50 placeholder-blueberry-300/45 focus:outline-none">
+                    <button type="submit" class="text-blueberry-300/50 hover:text-blueberry-200 transition-colors shrink-0" data-i18n-aria-label="search.submitAriaLabel">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                    </button>
+                </form>
             </div>
         </section>
 
-        <section class="glass-card rounded-2xl p-4 flex flex-col justify-between gap-4 min-h-0">
-            <div class="text-center pb-3 border-b border-purple-400/15 shrink-0">
-                <p id="greetingText" class="text-xs font-medium uppercase tracking-widest text-purple-300/80 mb-1"></p>
-                <div id="clockDisplay" class="text-3xl xl:text-4xl font-bold tracking-tight text-white tabular-nums drop-shadow-[0_0_12px_rgba(192,132,252,0.35)]">00:00:00</div>
-                <p id="dateDisplay" class="text-xs text-purple-200/70 mt-1 capitalize"></p>
+        <section class="glass-card rounded-2xl p-4 flex flex-col gap-4 min-h-0">
+            <div class="text-center pb-3 border-b border-blueberry-400/15 shrink-0">
+                <p id="greetingText" class="text-xs font-medium uppercase tracking-widest text-blueberry-300/80 mb-1"></p>
+                <div id="clockDisplay" class="text-3xl xl:text-4xl font-bold tracking-tight text-white tabular-nums drop-shadow-[0_0_12px_rgba(82,148,226,0.35)]">00:00:00</div>
+                <p id="dateDisplay" class="text-xs text-blueberry-200/70 mt-1 capitalize"></p>
             </div>
 
-            <div class="flex-1 flex flex-col min-h-[160px]">
-                <div class="flex items-center justify-between mb-1.5">
-                    <span class="text-xs font-semibold uppercase tracking-wider text-purple-200/80 flex items-center gap-1.5">
-                        <svg class="w-3.5 h-3.5 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
-                        <span data-i18n="scratchpad.title"></span>
-                    </span>
-                    <span id="notesSavedIndicator" data-i18n="scratchpad.savedIndicator" class="text-[10px] text-emerald-400/90 opacity-0 transition-opacity duration-300"></span>
-                </div>
-                <textarea id="scratchpad" data-i18n-placeholder="scratchpad.placeholder" class="flex-1 w-full glass-input rounded-xl p-2.5 text-xs sm:text-sm text-purple-50 placeholder-purple-300/35 resize-none leading-relaxed"></textarea>
-            </div>
-
-            <div class="pt-3 border-t border-purple-400/15 shrink-0 flex flex-col gap-2.5">
-                <div class="flex items-center justify-between">
-                    <span class="text-xs font-semibold uppercase tracking-wider text-purple-200/80 flex items-center gap-1.5">
-                        <svg class="w-3.5 h-3.5 text-fuchsia-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"></path></svg>
-                        <span data-i18n="focusSounds.title"></span>
-                    </span>
-                    <span id="activeSoundLabel" data-i18n="focusSounds.statusPaused" class="text-[10px] text-purple-300/60"></span>
+            <div class="pb-3 border-b border-blueberry-400/15 shrink-0 flex flex-col gap-2">
+                <div class="flex justify-end">
+                    <span id="activeSoundLabel" data-i18n="focusSounds.statusPaused" class="text-[10px] text-blueberry-300/65"></span>
                 </div>
 
                 <div class="grid grid-cols-1 gap-1.5">
-                    <button type="button" data-sound="brown" class="sound-btn flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-purple-500/20 border border-purple-400/15 text-xs text-purple-100 transition-all">
+                    <button type="button" data-sound="brown" class="sound-btn flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-blueberry-500/20 border border-blueberry-400/15 text-xs text-blueberry-100 transition-all">
                         <span class="flex items-center gap-2"><span>🌊</span> <span data-i18n="focusSounds.tracks.brown"></span></span>
-                        <span class="sound-icon text-purple-300">▶</span>
+                        <span class="sound-icon text-blueberry-300">▶</span>
                     </button>
-                    <button type="button" data-sound="rain" class="sound-btn flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-purple-500/20 border border-purple-400/15 text-xs text-purple-100 transition-all">
+                    <button type="button" data-sound="rain" class="sound-btn flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-blueberry-500/20 border border-blueberry-400/15 text-xs text-blueberry-100 transition-all">
                         <span class="flex items-center gap-2"><span>🌧️</span> <span data-i18n="focusSounds.tracks.rain"></span></span>
-                        <span class="sound-icon text-purple-300">▶</span>
+                        <span class="sound-icon text-blueberry-300">▶</span>
                     </button>
-                    <button type="button" data-sound="white" class="sound-btn flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-purple-500/20 border border-purple-400/15 text-xs text-purple-100 transition-all">
+                    <button type="button" data-sound="white" class="sound-btn flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-blueberry-500/20 border border-blueberry-400/15 text-xs text-blueberry-100 transition-all">
                         <span class="flex items-center gap-2"><span>💨</span> <span data-i18n="focusSounds.tracks.white"></span></span>
-                        <span class="sound-icon text-purple-300">▶</span>
+                        <span class="sound-icon text-blueberry-300">▶</span>
                     </button>
                 </div>
 
                 <div class="flex items-center gap-2 mt-0.5">
-                    <svg class="w-3.5 h-3.5 text-purple-300/70 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072M18.364 5.636a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"></path></svg>
-                    <input id="soundVolume" type="range" min="0" max="1" step="0.02" value="0.35" data-i18n-aria-label="focusSounds.volumeAriaLabel" class="purple-slider w-full">
+                    <svg class="w-3.5 h-3.5 text-blueberry-300/70 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072M18.364 5.636a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"></path></svg>
+                    <input id="soundVolume" type="range" min="0" max="1" step="0.02" value="0.35" data-i18n-aria-label="focusSounds.volumeAriaLabel" class="blueberry-slider w-full">
+                </div>
+            </div>
+
+            <div id="photoFrameContainer" class="flex-1 min-h-[160px] relative rounded-xl overflow-hidden transition-all">
+                <input id="photoFileInput" type="file" accept="image/*" class="hidden">
+
+                <button id="photoEmptyBtn" type="button" class="w-full h-full rounded-xl border border-dashed border-blueberry-400/30 bg-blueberry-950/35 hover:bg-blueberry-500/15 hover:border-blueberry-400/60 flex flex-col items-center justify-center gap-2 text-blueberry-200/70 hover:text-white transition-all p-3">
+                    <svg class="w-7 h-7 text-blueberry-300/75" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                    </svg>
+                    <span data-i18n="photoFrame.addLabel" class="text-xs font-medium"></span>
+                </button>
+
+                <div id="photoPreviewWrapper" class="hidden group w-full h-full relative">
+                    <img id="photoPreviewImg" class="w-full h-full object-cover" alt="">
+                    <div class="absolute top-2 right-2 flex items-center gap-1.5 opacity-0 group-hover:opacity-100 transition-opacity">
+                        <button id="photoChangeBtn" type="button" data-i18n-title="photoFrame.changeTitle" data-i18n-aria-label="photoFrame.changeTitle" class="p-1.5 rounded-lg bg-blueberry-950/80 hover:bg-blueberry-600 text-blueberry-100 hover:text-white border border-blueberry-400/30 backdrop-blur-sm transition-colors">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                        </button>
+                        <button id="photoRemoveBtn" type="button" data-i18n-title="photoFrame.removeTitle" data-i18n-aria-label="photoFrame.removeTitle" class="p-1.5 rounded-lg bg-blueberry-950/80 hover:bg-rose-600 text-blueberry-100 hover:text-white border border-blueberry-400/30 backdrop-blur-sm transition-colors">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                        </button>
+                    </div>
                 </div>
             </div>
         </section>
 
         <section class="flex flex-col gap-4 min-h-0">
             <div class="glass-card rounded-2xl p-4 flex flex-col gap-3 lg:h-[38%] min-h-[220px]">
-                <div class="flex items-center justify-between shrink-0">
-                    <div class="flex items-center gap-2">
-                        <span class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]"></span>
-                        <h2 data-i18n="todoList.title" class="text-xs font-semibold uppercase tracking-wider text-purple-200/80"></h2>
-                    </div>
-                    <div id="todoStats" class="text-[11px] text-purple-300/75 bg-white/5 px-2.5 py-0.5 rounded-full border border-purple-400/15"></div>
+                <div class="flex items-center justify-end shrink-0">
+                    <div id="todoStats" class="text-[11px] text-blueberry-200/80 bg-white/5 px-2.5 py-0.5 rounded-full border border-blueberry-400/15"></div>
                 </div>
 
                 <form id="todoForm" class="flex gap-2 shrink-0">
-                    <input id="todoInput" type="text" data-i18n-placeholder="todoList.inputPlaceholder" class="flex-1 glass-input rounded-xl px-3.5 py-2 text-sm text-purple-50 placeholder-purple-300/45">
-                    <button type="submit" data-i18n="todoList.addButton" class="px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-sm font-medium transition-colors shadow-lg shadow-purple-900/40 shrink-0"></button>
+                    <input id="todoInput" type="text" data-i18n-placeholder="todoList.inputPlaceholder" class="flex-1 glass-input rounded-xl px-3.5 py-2 text-sm text-blueberry-50 placeholder-blueberry-300/45">
+                    <button type="submit" data-i18n="todoList.addButton" class="px-4 py-2 rounded-xl bg-blueberry-500 hover:bg-blueberry-400 text-white text-sm font-medium transition-colors shadow-lg shadow-blueberry-950/40 shrink-0"></button>
                 </form>
 
                 <ul id="todoList" class="flex-1 overflow-y-auto space-y-1.5 pr-1"></ul>
@@ -192,26 +154,22 @@
 
             <div class="flex-1 grid grid-cols-1 md:grid-cols-2 gap-4 min-h-0">
                 <div class="glass-card rounded-2xl p-4 flex flex-col min-h-[320px] lg:min-h-0">
-                    <div class="flex items-center justify-between pb-2.5 mb-2 border-b border-purple-400/15 shrink-0">
-                        <div class="flex items-center gap-2">
-                            <span class="text-base">✨</span>
-                            <h2 data-i18n="geminiChat.title" class="text-xs font-semibold uppercase tracking-wider text-purple-200/90"></h2>
-                        </div>
-                        <button id="clearChatBtn" type="button" data-i18n="geminiChat.clearButton" data-i18n-title="geminiChat.clearTitle" class="text-[11px] px-2 py-1 rounded-lg text-purple-300/70 hover:text-white hover:bg-white/10 transition-colors"></button>
+                    <div class="flex items-center justify-end pb-2 mb-2 border-b border-blueberry-400/15 shrink-0">
+                        <button id="clearChatBtn" type="button" data-i18n="geminiChat.clearButton" data-i18n-title="geminiChat.clearTitle" class="text-[11px] px-2 py-1 rounded-lg text-blueberry-300/70 hover:text-white hover:bg-white/10 transition-colors"></button>
                     </div>
 
                     <div id="chatMessages" class="flex-1 overflow-y-auto space-y-2.5 pr-1 text-sm"></div>
 
-                    <div id="chatLoading" class="hidden py-2 flex items-center gap-1.5 text-xs text-purple-300/80">
+                    <div id="chatLoading" class="hidden py-2 flex items-center gap-1.5 text-xs text-blueberry-300/80">
                         <span data-i18n="geminiChat.loadingText"></span>
-                        <span class="w-1.5 h-1.5 rounded-full bg-purple-400 dot-1"></span>
-                        <span class="w-1.5 h-1.5 rounded-full bg-purple-400 dot-2"></span>
-                        <span class="w-1.5 h-1.5 rounded-full bg-purple-400 dot-3"></span>
+                        <span class="w-1.5 h-1.5 rounded-full bg-blueberry-400 dot-1"></span>
+                        <span class="w-1.5 h-1.5 rounded-full bg-blueberry-400 dot-2"></span>
+                        <span class="w-1.5 h-1.5 rounded-full bg-blueberry-400 dot-3"></span>
                     </div>
 
                     <form id="chatForm" class="mt-2.5 flex gap-2 shrink-0">
-                        <input id="chatInput" type="text" data-i18n-placeholder="geminiChat.inputPlaceholder" autocomplete="off" class="flex-1 glass-input rounded-xl px-3 py-2 text-xs sm:text-sm text-purple-50 placeholder-purple-300/45">
-                        <button type="submit" id="chatSendBtn" class="p-2 rounded-xl bg-gradient-to-tr from-purple-600 to-fuchsia-600 hover:from-purple-500 hover:to-fuchsia-500 text-white transition-all shadow-lg shadow-purple-900/40 shrink-0" data-i18n-aria-label="geminiChat.sendAriaLabel">
+                        <input id="chatInput" type="text" data-i18n-placeholder="geminiChat.inputPlaceholder" autocomplete="off" class="flex-1 glass-input rounded-xl px-3 py-2 text-xs sm:text-sm text-blueberry-50 placeholder-blueberry-300/45">
+                        <button type="submit" id="chatSendBtn" class="p-2 rounded-xl bg-gradient-to-tr from-blueberry-600 to-blueberry-400 hover:from-blueberry-500 hover:to-blueberry-300 text-white transition-all shadow-lg shadow-blueberry-950/40 shrink-0" data-i18n-aria-label="geminiChat.sendAriaLabel">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path></svg>
                         </button>
                     </form>
@@ -220,34 +178,36 @@
                 <div class="glass-card rounded-2xl p-4 flex flex-col justify-between items-center min-h-[320px] lg:min-h-0">
                     <div class="w-full flex flex-col gap-2 shrink-0">
                         <div class="flex items-center justify-between">
-                            <div class="flex items-center gap-2">
-                                <span class="w-2 h-2 rounded-full bg-rose-400 shadow-[0_0_8px_#fb7185]"></span>
-                                <h2 data-i18n="pomodoro.title" class="text-xs font-semibold uppercase tracking-wider text-purple-200/80"></h2>
-                            </div>
-                            <span id="pomodoroCountBadge" class="text-[11px] text-purple-200/80 bg-white/5 px-2 py-0.5 rounded-full border border-purple-400/15" data-i18n-title="pomodoro.badgeTitle"></span>
+                            <span id="pomodoroCountBadge" class="text-[11px] text-blueberry-200/85 bg-white/5 px-2.5 py-0.5 rounded-full border border-blueberry-400/15" data-i18n-title="pomodoro.badgeTitle"></span>
+                            <button id="openPomodoroSettingsBtn" type="button" data-i18n-title="pomodoro.settings.openTitle" data-i18n-aria-label="pomodoro.settings.openTitle" class="p-1.5 rounded-lg text-blueberry-300/70 hover:text-white hover:bg-white/10 transition-colors">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                </svg>
+                            </button>
                         </div>
 
-                        <div class="grid grid-cols-3 gap-1 bg-black/25 p-1 rounded-xl border border-purple-400/15">
-                            <button type="button" data-mode="focus" data-i18n="pomodoro.modes.focus.button" class="pomodoro-mode-btn py-1 rounded-lg text-[11px] font-medium bg-purple-600 text-white transition-all"></button>
-                            <button type="button" data-mode="short" data-i18n="pomodoro.modes.short.button" class="pomodoro-mode-btn py-1 rounded-lg text-[11px] font-medium text-purple-200/70 hover:text-white transition-all"></button>
-                            <button type="button" data-mode="long" data-i18n="pomodoro.modes.long.button" class="pomodoro-mode-btn py-1 rounded-lg text-[11px] font-medium text-purple-200/70 hover:text-white transition-all"></button>
+                        <div class="grid grid-cols-3 gap-1 bg-black/25 p-1 rounded-xl border border-blueberry-400/15">
+                            <button type="button" data-mode="focus" class="pomodoro-mode-btn py-1 rounded-lg text-[11px] font-medium bg-blueberry-500 text-white transition-all"></button>
+                            <button type="button" data-mode="short" class="pomodoro-mode-btn py-1 rounded-lg text-[11px] font-medium text-blueberry-200/70 hover:text-white transition-all"></button>
+                            <button type="button" data-mode="long" class="pomodoro-mode-btn py-1 rounded-lg text-[11px] font-medium text-blueberry-200/70 hover:text-white transition-all"></button>
                         </div>
                     </div>
 
                     <div class="relative flex items-center justify-center my-2">
                         <svg class="w-40 h-40 sm:w-44 sm:h-44" viewBox="0 0 160 160">
-                            <circle class="text-purple-950/80" stroke-width="8" stroke="currentColor" fill="transparent" r="68" cx="80" cy="80"></circle>
-                            <circle id="pomodoroRing" class="progress-ring-circle text-fuchsia-400 drop-shadow-[0_0_8px_rgba(232,121,249,0.5)]" stroke-width="8" stroke-linecap="round" stroke="currentColor" fill="transparent" r="68" cx="80" cy="80"></circle>
+                            <circle class="text-blueberry-950/80" stroke-width="8" stroke="currentColor" fill="transparent" r="68" cx="80" cy="80"></circle>
+                            <circle id="pomodoroRing" class="progress-ring-circle text-blueberry-400 drop-shadow-[0_0_8px_rgba(82,148,226,0.55)]" stroke-width="8" stroke-linecap="round" stroke="currentColor" fill="transparent" r="68" cx="80" cy="80"></circle>
                         </svg>
                         <div class="absolute inset-0 flex flex-col items-center justify-center">
                             <span id="pomodoroTime" class="text-3xl sm:text-4xl font-bold tracking-tight text-white tabular-nums">25:00</span>
-                            <span id="pomodoroStatus" data-i18n="pomodoro.status.ready" class="text-[11px] uppercase tracking-widest text-purple-300/70 mt-1"></span>
+                            <span id="pomodoroStatus" data-i18n="pomodoro.status.ready" class="text-[11px] uppercase tracking-widest text-blueberry-300/70 mt-1"></span>
                         </div>
                     </div>
 
                     <div class="w-full flex items-center justify-center gap-2.5 shrink-0">
-                        <button id="pomodoroToggleBtn" type="button" data-i18n="pomodoro.controls.start" class="flex-1 py-2 px-4 rounded-xl bg-gradient-to-r from-purple-600 to-fuchsia-600 hover:from-purple-500 hover:to-fuchsia-500 text-white text-sm font-semibold transition-all shadow-lg shadow-purple-900/40"></button>
-                        <button id="pomodoroResetBtn" type="button" data-i18n-title="pomodoro.controls.resetTitle" data-i18n-aria-label="pomodoro.controls.resetTitle" class="p-2.5 rounded-xl bg-white/5 hover:bg-white/15 border border-purple-400/20 text-purple-200 transition-colors">
+                        <button id="pomodoroToggleBtn" type="button" data-i18n="pomodoro.controls.start" class="flex-1 py-2 px-4 rounded-xl bg-gradient-to-r from-blueberry-600 to-blueberry-400 hover:from-blueberry-500 hover:to-blueberry-300 text-white text-sm font-semibold transition-all shadow-lg shadow-blueberry-950/40"></button>
+                        <button id="pomodoroResetBtn" type="button" data-i18n-title="pomodoro.controls.resetTitle" data-i18n-aria-label="pomodoro.controls.resetTitle" class="p-2.5 rounded-xl bg-white/5 hover:bg-white/15 border border-blueberry-400/20 text-blueberry-200 transition-colors">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
                         </button>
                     </div>
@@ -257,19 +217,51 @@
     </main>
 
     <div id="shortcutsModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="glass-card bg-[#190633]/95 rounded-2xl w-full max-w-2xl max-h-[85vh] flex flex-col border border-purple-400/30 shadow-2xl">
-            <div class="flex items-center justify-between p-4 border-b border-purple-400/15">
+        <div class="glass-card bg-[#1b2030]/95 rounded-2xl w-full max-w-2xl max-h-[85vh] flex flex-col border border-blueberry-400/30 shadow-2xl">
+            <div class="flex items-center justify-between p-4 border-b border-blueberry-400/15">
                 <h3 data-i18n="quickAccess.modalTitle" class="text-base font-semibold text-white"></h3>
-                <button id="closeShortcutsModalBtn" type="button" data-i18n-aria-label="quickAccess.closeAriaLabel" class="p-1.5 rounded-lg text-purple-300 hover:text-white hover:bg-white/10">
+                <button id="closeShortcutsModalBtn" type="button" data-i18n-aria-label="quickAccess.closeAriaLabel" class="p-1.5 rounded-lg text-blueberry-300 hover:text-white hover:bg-white/10">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
                 </button>
             </div>
             <div id="shortcutsEditorList" class="p-4 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
-            <div class="p-4 border-t border-purple-400/15 flex items-center justify-between gap-2">
+            <div class="p-4 border-t border-blueberry-400/15 flex items-center justify-between gap-2">
                 <button id="resetShortcutsBtn" type="button" data-i18n="quickAccess.resetButton" class="px-3 py-2 rounded-xl text-xs font-medium text-rose-300 hover:bg-rose-500/15 border border-rose-400/20 transition-colors"></button>
                 <div class="flex gap-2">
-                    <button id="cancelShortcutsBtn" type="button" data-i18n="quickAccess.cancelButton" class="px-4 py-2 rounded-xl text-xs font-medium text-purple-200 hover:bg-white/10 transition-colors"></button>
-                    <button id="saveShortcutsBtn" type="button" data-i18n="quickAccess.saveButton" class="px-4 py-2 rounded-xl text-xs font-semibold bg-purple-600 hover:bg-purple-500 text-white transition-colors shadow-lg"></button>
+                    <button id="cancelShortcutsBtn" type="button" data-i18n="quickAccess.cancelButton" class="px-4 py-2 rounded-xl text-xs font-medium text-blueberry-200 hover:bg-white/10 transition-colors"></button>
+                    <button id="saveShortcutsBtn" type="button" data-i18n="quickAccess.saveButton" class="px-4 py-2 rounded-xl text-xs font-semibold bg-blueberry-500 hover:bg-blueberry-400 text-white transition-colors shadow-lg"></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="pomodoroSettingsModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="glass-card bg-[#1b2030]/95 rounded-2xl w-full max-w-sm flex flex-col border border-blueberry-400/30 shadow-2xl">
+            <div class="flex items-center justify-between p-4 border-b border-blueberry-400/15">
+                <h3 data-i18n="pomodoro.settings.modalTitle" class="text-base font-semibold text-white"></h3>
+                <button id="closePomodoroSettingsBtn" type="button" data-i18n-aria-label="pomodoro.settings.closeAriaLabel" class="p-1.5 rounded-lg text-blueberry-300 hover:text-white hover:bg-white/10">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            <div class="p-4 flex flex-col gap-3">
+                <label class="flex flex-col gap-1">
+                    <span data-i18n="pomodoro.settings.focusLabel" class="text-xs text-blueberry-200/80"></span>
+                    <input id="pomodoroFocusInput" type="number" min="1" max="180" class="glass-input rounded-xl px-3 py-2 text-sm text-white">
+                </label>
+                <label class="flex flex-col gap-1">
+                    <span data-i18n="pomodoro.settings.shortLabel" class="text-xs text-blueberry-200/80"></span>
+                    <input id="pomodoroShortInput" type="number" min="1" max="180" class="glass-input rounded-xl px-3 py-2 text-sm text-white">
+                </label>
+                <label class="flex flex-col gap-1">
+                    <span data-i18n="pomodoro.settings.longLabel" class="text-xs text-blueberry-200/80"></span>
+                    <input id="pomodoroLongInput" type="number" min="1" max="180" class="glass-input rounded-xl px-3 py-2 text-sm text-white">
+                </label>
+            </div>
+            <div class="p-4 border-t border-blueberry-400/15 flex items-center justify-between gap-2">
+                <button id="resetPomodoroSettingsBtn" type="button" data-i18n="pomodoro.settings.resetButton" class="px-3 py-2 rounded-xl text-xs font-medium text-rose-300 hover:bg-rose-500/15 border border-rose-400/20 transition-colors"></button>
+                <div class="flex gap-2">
+                    <button id="cancelPomodoroSettingsBtn" type="button" data-i18n="pomodoro.settings.cancelButton" class="px-4 py-2 rounded-xl text-xs font-medium text-blueberry-200 hover:bg-white/10 transition-colors"></button>
+                    <button id="savePomodoroSettingsBtn" type="button" data-i18n="pomodoro.settings.saveButton" class="px-4 py-2 rounded-xl text-xs font-semibold bg-blueberry-500 hover:bg-blueberry-400 text-white transition-colors shadow-lg"></button>
                 </div>
             </div>
         </div>

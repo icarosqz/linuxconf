@@ -44,7 +44,7 @@
 
         function createTodoItem(todo) {
             const checkbox = dom.createElement('input', {
-                className: 'w-4 h-4 rounded accent-purple-500 cursor-pointer shrink-0',
+                className: 'w-4 h-4 rounded accent-blueberry-500 cursor-pointer shrink-0',
                 attrs: { type: 'checkbox' },
                 props: { checked: Boolean(todo.done) },
                 events: {
@@ -57,7 +57,7 @@
             });
 
             const labelText = dom.createElement('span', {
-                className: `text-sm truncate transition-all ${todo.done ? 'line-through text-purple-300/40' : 'text-purple-50'}`,
+                className: `text-sm truncate transition-all ${todo.done ? 'line-through text-blueberry-300/40' : 'text-blueberry-50'}`,
                 text: todo.text
             });
 
@@ -70,7 +70,7 @@
             const deleteButton = dom.createElement(
                 'button',
                 {
-                    className: 'delete-todo-btn opacity-60 group-hover:opacity-100 p-1 rounded-lg text-purple-300/70 hover:text-rose-400 hover:bg-rose-500/10 transition-all',
+                    className: 'delete-todo-btn opacity-60 group-hover:opacity-100 p-1 rounded-lg text-blueberry-300/70 hover:text-rose-400 hover:bg-rose-500/10 transition-all',
                     attrs: {
                         type: 'button',
                         title: text.deleteTitle,
@@ -90,7 +90,7 @@
             return dom.createElement(
                 'li',
                 {
-                    className: 'group flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-white/[0.03] hover:bg-white/[0.07] border border-purple-400/10 transition-all'
+                    className: 'group flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-white/[0.03] hover:bg-white/[0.07] border border-blueberry-400/10 transition-all'
                 },
                 [label, deleteButton]
             );
@@ -103,7 +103,7 @@
             if (todos.length === 0) {
                 list.appendChild(
                     dom.createElement('li', {
-                        className: 'text-center text-xs text-purple-300/45 py-6',
+                        className: 'text-center text-xs text-blueberry-300/45 py-6',
                         text: text.emptyState
                     })
                 );

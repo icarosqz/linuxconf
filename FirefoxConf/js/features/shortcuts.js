@@ -48,7 +48,7 @@
                 : '';
 
             const fallbackBadge = dom.createElement('div', {
-                className: 'w-full h-full items-center justify-center text-xs font-bold text-white',
+                className: 'w-full h-full items-center justify-center text-sm font-bold text-white',
                 text: getInitials(item.name),
                 style: {
                     display: faviconUrl ? 'none' : 'flex',
@@ -59,7 +59,7 @@
             const iconChildren = [];
             if (faviconUrl) {
                 const iconImg = dom.createElement('img', {
-                    className: 'w-6 h-6 object-contain',
+                    className: 'w-7 h-7 object-contain',
                     attrs: {
                         src: faviconUrl,
                         alt: item.name
@@ -78,20 +78,20 @@
             const iconWrapper = dom.createElement(
                 'div',
                 {
-                    className: 'w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-black/35 border border-purple-400/20 group-hover:border-purple-400/60 group-hover:scale-105 group-hover:shadow-[0_0_15px_rgba(168,85,247,0.3)] flex items-center justify-center overflow-hidden transition-all relative'
+                    className: 'w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-blueberry-950/60 border border-blueberry-400/20 group-hover:border-blueberry-400/65 group-hover:scale-105 group-hover:shadow-[0_0_18px_rgba(82,148,226,0.32)] flex items-center justify-center overflow-hidden transition-all relative'
                 },
                 iconChildren
             );
 
             const label = dom.createElement('span', {
-                className: 'text-[10px] sm:text-[11px] text-purple-100/80 group-hover:text-white text-center leading-tight line-clamp-1 w-full',
+                className: 'text-xs text-blueberry-100/85 group-hover:text-white text-center leading-tight line-clamp-1 w-full',
                 text: item.name
             });
 
             return dom.createElement(
                 'a',
                 {
-                    className: 'group flex flex-col items-center gap-1.5 p-1.5 rounded-xl hover:bg-white/10 transition-all duration-200',
+                    className: 'group flex flex-col items-center justify-center gap-2 p-2 rounded-2xl hover:bg-blueberry-500/15 transition-all duration-200',
                     attrs: {
                         href: item.url,
                         target: '_blank',
@@ -122,7 +122,7 @@
 
             shortcuts.forEach((item, index) => {
                 const indexBadge = dom.createElement('span', {
-                    className: 'text-[10px] font-bold text-purple-300/60 w-4',
+                    className: 'text-[10px] font-bold text-blueberry-300/60 w-4',
                     text: `#${index + 1}`
                 });
 
@@ -148,7 +148,7 @@
                 );
 
                 const urlInput = dom.createElement('input', {
-                    className: 'w-full glass-input rounded-lg px-2.5 py-1 text-xs text-purple-200',
+                    className: 'w-full glass-input rounded-lg px-2.5 py-1 text-xs text-blueberry-200',
                     attrs: {
                         type: 'url',
                         placeholder: text.urlPlaceholder
@@ -164,7 +164,7 @@
 
                 const card = dom.createElement(
                     'div',
-                    { className: 'bg-white/5 border border-purple-400/15 rounded-xl p-2.5 flex flex-col gap-1.5' },
+                    { className: 'bg-white/5 border border-blueberry-400/15 rounded-xl p-2.5 flex flex-col gap-1.5' },
                     [headerRow, urlInput]
                 );
 

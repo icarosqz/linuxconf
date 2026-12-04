@@ -15,20 +15,10 @@
         const sendButton = dom.byId('chatSendBtn');
         const clearButton = dom.byId('clearChatBtn');
 
-        function renderSystemNotice(message) {
-            dom.clearElement(messagesContainer);
-            messagesContainer.appendChild(
-                dom.createElement('div', {
-                    className: 'bg-purple-500/15 border border-purple-400/20 rounded-xl rounded-tl-sm p-2.5 text-purple-100/90 text-xs leading-relaxed',
-                    text: message
-                })
-            );
-        }
-
         function appendMessage(role, content) {
             const className = role === 'user'
-                ? 'ml-6 bg-purple-600/35 border border-purple-400/30 rounded-xl rounded-tr-sm p-2.5 text-white text-xs leading-relaxed'
-                : 'mr-4 bg-white/[0.06] border border-purple-400/15 rounded-xl rounded-tl-sm p-2.5 text-purple-100 text-xs leading-relaxed';
+                ? 'ml-6 bg-blueberry-500/30 border border-blueberry-400/35 rounded-xl rounded-tr-sm p-2.5 text-white text-xs leading-relaxed'
+                : 'mr-4 bg-white/[0.06] border border-blueberry-400/15 rounded-xl rounded-tl-sm p-2.5 text-blueberry-100 text-xs leading-relaxed';
 
             const bubble = dom.createElement('div', { className });
             bubble.appendChild(sanitizer.formatMarkdownToFragment(content));
@@ -62,10 +52,10 @@
 
         clearButton.addEventListener('click', () => {
             geminiClient.clearHistory();
-            renderSystemNotice(text.clearedMessage);
+            dom.clearElement(messagesContainer);
         });
 
-        renderSystemNotice(text.welcomeMessage);
+        dom.clearElement(messagesContainer);
     }
 
     root.StartPage.features.initGeminiChat = initGeminiChat;
